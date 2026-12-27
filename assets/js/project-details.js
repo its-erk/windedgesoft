@@ -2,157 +2,116 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     const projects = {
-
-        // 01 - SPORTIVIO
-        "sportivoio": {
-            number: "01",
-            title: "Sportivoio",
-            category: "Sports Technology",
-            type: "Football Prediction Platform",
-            status: "Live",
-
-            summary:
-                "A football prediction platform delivering daily match predictions, premium insights, match analysis and convenient subscription management.",
-
-            description:
-                "Sportivoio is a football-focused prediction platform built to make match insights and football analysis accessible through a modern digital experience. The platform features daily free predictions, premium prediction packages, detailed match insights and subscription options. Members can create accounts, explore available predictions, manage their subscriptions and access premium content. Integrated M-Pesa payment functionality makes subscribing to premium offerings convenient for users. The platform is complemented by an administration portal for managing predictions, subscriptions and platform operations.",
-
-            images: [
-                "assets/img/our_projects/sportivoio_home.webp",
-                "assets/img/our_projects/sportivoio_predictions.webp",
-                "assets/img/our_projects/sportivoio_member_dashboard.webp",
-                "assets/img/our_projects/sportivoio_pricing.webp"
+        "velora": {
+            "number": "01",
+            "title": "Velora",
+            "category": "Business software",
+            "type": "Billing and invoicing",
+            "status": "Interactive preview",
+            "summary": "Follow an invoice from issue to payment. See which clients owe money and how monthly collections change as payments come in.",
+            "description": "Open an unpaid invoice and record a sample payment. Return to the dashboard to see the updated balance, collections chart and receipt. The preview uses fictional clients and resets when you reload it.",
+            "images": [
+                "assets/img/our_projects/velora-desktop.webp",
+                "assets/img/our_projects/velora-mobile.webp"
             ],
-
-            features: [
-                "Daily free football predictions",
-                "Premium predictions and exclusive insights",
-                "Detailed match analysis",
-                "Member registration and account management",
-                "Premium subscription plans and pricing",
-                "M-Pesa payment integration",
-                "Subscription management",
-                "Dedicated administration portal"
+            "features": [
+                "Invoices and quotations",
+                "Client balances",
+                "Payment receipts",
+                "Monthly collection reports"
             ],
-
-            technologies: [
+            "technologies": [
+                "PHP",
+                "MariaDB",
+                "JavaScript"
+            ],
+            "url": "previews/velora/index.html",
+            "label": "Try preview"
+        },
+        "sentinel": {
+            "number": "02",
+            "title": "Sentinel",
+            "category": "Infrastructure",
+            "type": "Service monitoring",
+            "status": "Interactive preview",
+            "summary": "Check which services are available, investigate slow responses and keep track of certificate, domain and hosting renewals.",
+            "description": "Choose a service to explore a simulated response history, or review the sample outage on the payments API. Certificate and renewal records link back to the relevant monitor. The preview uses example domains and never runs live checks.",
+            "images": [
+                "assets/img/our_projects/sentinel-desktop.webp",
+                "assets/img/our_projects/sentinel-mobile.webp"
+            ],
+            "features": [
+                "Service availability",
+                "Response time charts",
+                "TLS certificate tracking",
+                "Domain and hosting renewals"
+            ],
+            "technologies": [
                 "PHP",
                 "MySQL",
-                "JavaScript",
-                "Bootstrap",
-                "HTML5",
-                "CSS3",
-                "M-Pesa Integration"
-            ]
+                "OpenSSL"
+            ],
+            "url": "previews/sentinel/index.html",
+            "label": "Try preview"
         },
-
-        // 02 - AVIZITRACK
+        "sportivoio": {
+            "number": "03",
+            "title": "Sportivoio",
+            "category": "Sports technology",
+            "type": "Football predictions",
+            "status": "Live",
+            "summary": "Browse daily football predictions, compare fixtures and read match analysis from a phone or desktop.",
+            "description": "Visitors can follow their favourite leagues, check results and review previous predictions. Members can manage their subscriptions and use M-Pesa to access premium analysis.",
+            "images": [
+                "assets/img/our_projects/sportivoio-desktop.webp",
+                "assets/img/our_projects/sportivoio-mobile.webp"
+            ],
+            "features": [
+                "Free and premium predictions",
+                "Match analysis",
+                "League and results history",
+                "Subscription management"
+            ],
+            "technologies": [
+                "PHP",
+                "MySQL",
+                "M-Pesa"
+            ],
+            "url": "https://sportivoio.com/",
+            "label": "Visit website"
+        },
         "avizitrack": {
-            number: "02",
-            title: "AviziTrack",
-            category: "Business Management System",
-            type: "Web Application / Dashboard",
-            status: "Delivered",
-
-            summary:
-                "A custom business dashboard developed for Avizi Investment, bringing financial information and administrative tools into one intuitive experience.",
-
-            description:
-                "AviziTrack is a business dashboard developed for Avizi Investment. The platform provides users and administrators with insights into shares, loans, savings and withdrawals. Its reporting and administration interfaces help organize business information and support day-to-day operations.",
-
-            images: [
-                "assets/img/our_projects/avizi_investment_home.webp",
-                "assets/img/our_projects/avizitrack_reports.webp",
-                "assets/img/our_projects/avizitrack_admin_features.webp"
+            "number": "04",
+            "title": "AviziTrack",
+            "category": "Financial services",
+            "type": "SACCO management",
+            "status": "Live",
+            "summary": "Avizi Investment uses AviziTrack to manage membership, savings and loans. Its public website introduces the SACCO and connects members to their portal.",
+            "description": "The public website explains membership and savings services. Behind the sign-in, staff can manage member records, track loan activity and prepare financial reports. The screenshots show the public website only.",
+            "images": [
+                "assets/img/our_projects/avizitrack-desktop.webp",
+                "assets/img/our_projects/avizitrack-mobile.webp"
             ],
-
-            features: [
-                "Business financial dashboard",
-                "Share and loan information",
-                "Savings and withdrawal insights",
-                "Financial reporting interface",
-                "Administrative management features",
-                "Member management and role assignment"
+            "features": [
+                "Member services",
+                "Savings and loan administration",
+                "Financial reporting",
+                "M-Pesa payment verification"
             ],
-
-            technologies: [
+            "technologies": [
                 "PHP",
-                "Bootstrap",
-                "MySQLi",
+                "MySQL",
                 "JavaScript"
-            ]
-        },
-
-        // 03 - MYJIBABA
-        "myjibaba": {
-            number: "03",
-            title: "MyJibaba",
-            category: "E-commerce",
-            type: "Multi-platform Web Application",
-            status: "Upcoming",
-
-            summary:
-                "An upcoming e-commerce platform for Jibaba Solutions, designed to connect product discovery, customers and business operations.",
-
-            description:
-                "MyJibaba is a planned e-commerce platform for Jibaba Solutions. Its vision is to provide an accessible shopping experience supported by business management capabilities. The planned platform includes product browsing, customer profiles, inventory management and vendor-facing functionality.",
-
-            images: [
-                "assets/img/our_projects/myjibaba.webp",
-                "assets/img/our_projects/myjibaba2.webp",
-                "assets/img/our_projects/elect_shop.webp"
             ],
-
-            features: [
-                "Product browsing and discovery",
-                "Customer profiles",
-                "Inventory management",
-                "Product reviews",
-                "Vendor dashboard",
-                "Future mobile platform integration"
-            ],
-
-            technologies: [
-                "PHP",
-                "Bootstrap",
-                "MySQLi"
-            ]
-        },
-
-        // 04 - NOI CREATIONS
-        "noi-creations": {
-            number: "04",
-            title: "Noi Creations",
-            category: "Brand Experience",
-            type: "Website / E-commerce",
-            status: "Coming Soon",
-
-            summary:
-                "An elegant digital storefront for an international brand specializing in handcrafted beaded bags and shoes.",
-
-            description:
-                "Noi Creations is a digital brand experience designed around handcrafted beaded bags and shoes. The website aims to showcase the brand's collections and provide an elegant browsing and shopping experience for its international clientele.",
-
-            images: [
-                "assets/img/our_projects/noi_cover.webp"
-            ],
-
-            features: [
-                "Brand-focused website experience",
-                "Product collection presentation",
-                "Online shopping experience",
-                "Fashion-oriented visual presentation"
-            ],
-
-            technologies: []
+            "url": "https://aviziinvestment.co.ke/",
+            "label": "Visit Avizi Investment"
         }
-
     };
 
     const params = new URLSearchParams(window.location.search);
     const projectId = params.get("id");
 
-    const project = projects[projectId];
+    const project = Object.hasOwn(projects, projectId) && projects[projectId];
 
     if (!project) {
         document.getElementById("projectDetails").innerHTML = `
@@ -195,8 +154,17 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("projectDescription").textContent =
         project.description;
 
-    document.getElementById("artNumber").textContent =
-        project.number;
+    const link = document.getElementById("projectLink");
+    link.href = project.url;
+    link.textContent = project.label;
+    if (project.url.startsWith("https://")) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent += " ↗";
+    }
+    const cover = document.getElementById("projectCover");
+    cover.src = project.images[0];
+    cover.alt = project.title + " desktop preview";
 
     // Populate features
     const featureContainer =

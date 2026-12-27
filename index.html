@@ -189,268 +189,77 @@
 
 
 <!-- PROJECT SHOWCASE -->
-<section class="project-showcase" id="projects" aria-labelledby="projects-heading">
-  <div class="container">
-
-    <!-- Section Introduction -->
-    <div class="project-heading text-center">
-      <span class="section-kicker mb-2">
-        Our projects
-    </span>
-
-    <h2 class="project-heading-title" id="projects-heading">
-        Selected work
-    </h2>
-
-    <p class="project-heading-description">
-    Explore the websites, apps and business systems we’ve built.</p>
-</div>
-
-<!-- Category Filters -->
-<div class="project-filters mb-5"
-role="group" aria-label="Filter projects">
-
-<button class="project-filter active" type="button"
-data-filter="all" aria-pressed="true">
-All work <span>04</span>
-</button>
-
-<button class="project-filter" type="button"
-data-filter="website" aria-pressed="false">
-Websites
-</button>
-
-<button class="project-filter" type="button"
-data-filter="platform" aria-pressed="false">
-Platforms
-</button>
-
-<button class="project-filter" type="button"
-data-filter="dashboard" aria-pressed="false">
-Dashboards
-</button>
-</div>
-
-<!-- Projects Grid -->
-<div class="row g-4 project-grid">
-
-  <!-- SPORTIVIO -->
-  <div class="col-lg-6 project-item"
-  data-category="platform">
-
-  <article class="project-showcase-card">
-
-      <div class="project-image-wrap">
-        <img
-        src="assets/img/our_projects/sportivoio_home.webp"
-        alt="Sportivoio football prediction platform preview"
-        loading="lazy">
-
-        <span class="project-status status-live">
-          <span></span> Live Platform
-      </span>
-
-      <div class="project-image-overlay">
-          <span>01 / SPORTS PLATFORM</span>
-          <a href="project.html?id=sportivoio"
-          class="btn btn-outline-primary rounded-pill">
-          View project
-          <i class="fas fa-arrow-right ms-2"></i>
+<section id="projects" aria-labelledby="projects-heading">
+  <div class="studio-wrap">
+    <header class="text-center">
+      <span class="section-kicker">Our projects</span>
+      <h2 id="projects-heading">Selected work</h2>
+    </header>
+    <article class="work-row" id="velora" style="--wash:#246e72">
+      <a class="device-stage" href="previews/velora/index.html" aria-label="Try preview for Velora">
+        <span class="laptop"><img src="assets/img/our_projects/velora-desktop.webp" loading="lazy" width="1440" height="936" alt="Velora desktop"></span>
+        <span class="phone"><img src="assets/img/our_projects/velora-mobile.webp" loading="lazy" width="412" height="880" alt="Velora mobile"></span>
       </a>
+      <div class="work-info">
+        <span class="work-category">01 &nbsp; / &nbsp; Billing and invoicing</span>
+        <h3>Velora</h3>
+        <p>Follow an invoice from issue to payment. See which clients owe money and how monthly collections change as payments come in.</p>
+        <ul class="work-tech"><li>PHP</li><li>MariaDB</li><li>JavaScript</li></ul>
+        <div class="work-links">
+          <a class="btn btn-primary" href="previews/velora/index.html">Try preview <span aria-hidden="true">→</span></a>
+          <a href="project.html?id=velora">Case study <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="work-row" id="sentinel" style="--wash:#264d78">
+      <a class="device-stage" href="previews/sentinel/index.html" aria-label="Try preview for Sentinel">
+        <span class="laptop"><img src="assets/img/our_projects/sentinel-desktop.webp" loading="lazy" width="1440" height="936" alt="Sentinel desktop"></span>
+        <span class="phone"><img src="assets/img/our_projects/sentinel-mobile.webp" loading="lazy" width="412" height="880" alt="Sentinel mobile"></span>
+      </a>
+      <div class="work-info">
+        <span class="work-category">02 &nbsp; / &nbsp; Service monitoring</span>
+        <h3>Sentinel</h3>
+        <p>Check which services are available, investigate slow responses and keep track of certificate, domain and hosting renewals.</p>
+        <ul class="work-tech"><li>PHP</li><li>MySQL</li><li>OpenSSL</li></ul>
+        <div class="work-links">
+          <a class="btn btn-primary" href="previews/sentinel/index.html">Try preview <span aria-hidden="true">→</span></a>
+          <a href="project.html?id=sentinel">Case study <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="work-row" id="sportivoio" style="--wash:#145335">
+      <a class="device-stage" href="https://sportivoio.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit website for Sportivoio">
+        <span class="laptop"><img src="assets/img/our_projects/sportivoio-desktop.webp" loading="lazy" width="1440" height="936" alt="Sportivoio desktop"></span>
+        <span class="phone"><img src="assets/img/our_projects/sportivoio-mobile.webp" loading="lazy" width="412" height="880" alt="Sportivoio mobile"></span>
+      </a>
+      <div class="work-info">
+        <span class="work-category">03 &nbsp; / &nbsp; Football predictions</span>
+        <h3>Sportivoio</h3>
+        <p>Browse daily football predictions, compare fixtures and read match analysis from a phone or desktop.</p>
+        <ul class="work-tech"><li>PHP</li><li>MySQL</li><li>M-Pesa</li></ul>
+        <div class="work-links">
+          <a class="btn btn-primary" href="https://sportivoio.com/" target="_blank" rel="noopener noreferrer">Visit website <span aria-hidden="true">↗</span></a>
+          <a href="project.html?id=sportivoio">Case study <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="work-row" id="avizitrack" style="--wash:#3e528a">
+      <a class="device-stage" href="https://aviziinvestment.co.ke/" target="_blank" rel="noopener noreferrer" aria-label="Visit Avizi Investment for AviziTrack">
+        <span class="laptop"><img src="assets/img/our_projects/avizitrack-desktop.webp" loading="lazy" width="1440" height="936" alt="AviziTrack desktop"></span>
+        <span class="phone"><img src="assets/img/our_projects/avizitrack-mobile.webp" loading="lazy" width="412" height="880" alt="AviziTrack mobile"></span>
+      </a>
+      <div class="work-info">
+        <span class="work-category">04 &nbsp; / &nbsp; SACCO management</span>
+        <h3>AviziTrack</h3>
+        <p>Avizi Investment uses AviziTrack to manage membership, savings and loans. Its public website introduces the SACCO and connects members to their portal.</p>
+        <ul class="work-tech"><li>PHP</li><li>MySQL</li><li>JavaScript</li></ul>
+        <div class="work-links">
+          <a class="btn btn-primary" href="https://aviziinvestment.co.ke/" target="_blank" rel="noopener noreferrer">Visit Avizi Investment <span aria-hidden="true">↗</span></a>
+          <a href="project.html?id=avizitrack">Case study <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </article>
   </div>
-</div>
-
-<div class="project-content">
-    <div class="project-content-top">
-      <div>
-        <span class="project-category">
-          Sports Technology / Prediction Platform
-      </span>
-      <h3>Sportivoio</h3>
-  </div>
-  <span class="project-index">01</span>
-</div>
-
-<p>
-  A football-focused prediction platform delivering
-  daily match predictions, premium insights and expert
-  analysis, complemented by subscription management
-  and a dedicated administration portal.
-</p>
-
-<div class="project-tags">
-  <span>PHP</span>
-  <span>MySQL</span>
-  <span>JavaScript</span>
-  <span>Bootstrap</span>
-</div>
-</div>
-
-</article>
-</div>
-
-<!-- NOI CREATIONS -->
-<div class="col-lg-6 project-item"
-data-category="website">
-
-<article class="project-showcase-card">
-
-  <div class="project-image-wrap">
-    <img
-    src="assets/img/our_projects/noi_cover.webp"
-    alt="Noi Creations website preview"
-    loading="lazy">
-
-    <span class="project-status status-upcoming">
-      <span></span> Coming Soon
-  </span>
-
-  <div class="project-image-overlay">
-      <span>02 / WEBSITE</span>
-      <a href="project.html?id=noi-creations"
-      class="btn btn-outline-primary rounded-pill">
-      View project
-      <i class="fas fa-arrow-right ms-2"></i>
-  </a>
-</div>
-</div>
-
-<div class="project-content">
-    <div class="project-content-top">
-      <div>
-        <span class="project-category">
-          E-commerce / Brand Website
-      </span>
-      <h3>Noi Creations</h3>
-  </div>
-  <span class="project-index">02</span>
-</div>
-
-<p>
-  An elegant digital storefront for handcrafted beaded
-  bags and shoes, bringing craftsmanship and modern
-  online shopping together.
-</p>
-
-<div class="project-tags">
-  <span>Web Design</span>
-  <span>E-commerce</span>
-  <span>Brand Experience</span>
-</div>
-</div>
-
-</article>
-</div>
-
-<!-- MYJIBABA -->
-<div class="col-lg-6 project-item"
-data-category="platform">
-
-<article class="project-showcase-card">
-
-  <div class="project-image-wrap">
-    <img
-    src="assets/img/our_projects/elect_shop.webp"
-    alt="MyJibaba online shopping platform preview"
-    loading="lazy">
-
-    <span class="project-status status-progress">
-      <span></span> Upcoming
-  </span>
-
-  <div class="project-image-overlay">
-      <span>03 / PLATFORM</span>
-      <a href="project.html?id=myjibaba"
-      class="btn btn-outline-primary rounded-pill">
-      View project
-      <i class="fas fa-arrow-right ms-2"></i>
-  </a>
-</div>
-</div>
-
-<div class="project-content">
-    <div class="project-content-top">
-      <div>
-        <span class="project-category">
-          E-commerce / Web Application
-      </span>
-      <h3>MyJibaba</h3>
-  </div>
-  <span class="project-index">03</span>
-</div>
-
-<p>
-  An upcoming shopping platform designed to bring
-  product discovery, customer experiences and
-  business operations together.
-</p>
-
-<div class="project-tags">
-  <span>PHP</span>
-  <span>Bootstrap</span>
-  <span>MySQLi</span>
-</div>
-</div>
-
-</article>
-</div>
-
-<!-- AVIZITRACK -->
-<div class="col-lg-6 project-item"
-data-category="dashboard">
-
-<article class="project-showcase-card">
-
-  <div class="project-image-wrap">
-    <img
-    src="assets/img/our_projects/avizi_investment_home.webp"
-    alt="AviziTrack business dashboard preview"
-    loading="lazy">
-
-    <span class="project-status status-live">
-      <span></span> Delivered
-  </span>
-
-  <div class="project-image-overlay">
-      <span>04 / BUSINESS SYSTEM</span>
-      <a href="project.html?id=avizitrack"
-      class="btn btn-outline-primary rounded-pill">
-      View project
-      <i class="fas fa-arrow-right ms-2"></i>
-  </a>
-</div>
-</div>
-
-<div class="project-content">
-    <div class="project-content-top">
-      <div>
-        <span class="project-category">
-          Business Intelligence / Dashboard
-      </span>
-      <h3>AviziTrack</h3>
-  </div>
-  <span class="project-index">04</span>
-</div>
-
-<p>
-  A custom business dashboard providing financial
-  insights, reporting and administrative tools
-  for Avizi Investment.
-</p>
-
-<div class="project-tags">
-  <span>PHP</span>
-  <span>Bootstrap</span>
-  <span>Business Analytics</span>
-</div>
-</div>
-
-</article>
-</div>
-
-</div>
-
-</div>
 </section>
 <!-- END PROJECT SHOWCASE -->
 
