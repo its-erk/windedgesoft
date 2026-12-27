@@ -7,19 +7,6 @@ document.addEventListener("DOMContentLoaded", () => {
         yearElement.textContent = new Date().getFullYear();
     }
 
-    const localTime = document.querySelector('[data-nairobi]');
-    if (localTime) {
-        const clock = new Intl.DateTimeFormat('en-GB', {
-            timeZone: 'Africa/Nairobi', hour: '2-digit', minute: '2-digit'
-        });
-        function updateClock() {
-            localTime.dateTime = clock.format(new Date());
-            localTime.textContent = localTime.dateTime + ' EAT';
-        }
-        updateClock();
-        setInterval(updateClock, 15000);
-    }
-
     const nav = document.querySelector('#mainNav');
     const toggle = nav.querySelector('.theme-switch');
     const menu = nav.querySelector('.product-menu');

@@ -1,4 +1,6 @@
 /* Shared navigation */
+:is(#mainNav, .studio-footer) .navbar-brand img {width:28px;height:28px}
+:is(#mainNav, .studio-footer) .navbar-brand span {font-size:18px}
 .theme-switch {
   display:grid;place-items:center;flex:none;width:42px;height:42px;border:1px solid var(--border);
   border-radius:50%;color:var(--text);background:var(--bg-card);margin-left:auto;
@@ -25,7 +27,7 @@
 }
 @media(max-width:400px){
   #mainNav .navbar-brand {margin-right:4px}
-  #mainNav .navbar-brand span {font-size:17px}
+  :is(#mainNav, .studio-footer) .navbar-brand span {font-size:17px}
   #mainNav .navbar-toggler {margin-left:8px;padding:5px 8px}
   #mainNav .theme-switch {width:38px;height:38px}
 }
@@ -36,7 +38,6 @@ html[data-theme=light] {
   --bg:#f8fbfc;
   --bg-dark:#eaf1f4;
   --bg-soft:#edf4f6;
-  --footer-bg:#dcebee;
   --bg-card:#fff;
   --text:#102332;
   --muted:#465e6c;
@@ -48,7 +49,7 @@ html[data-theme=light] {
   --bs-body-color:var(--text);
   --bs-body-bg:var(--bg);
 }
-[data-theme=light] :is(body,section h2,.card-title,.team-body h5,.footer h5,.footer h6,.hero.text-light,.actions a+a,.work-links a:not(.btn),.btn-outline-light,.btn-outline-primary) {color:var(--text)!important}
+[data-theme=light] :is(body,section h2,.card-title,.hero.text-light,.actions a+a,.work-links a:not(.btn),.btn-outline-light,.btn-outline-primary) {color:var(--text)!important}
 [data-theme=light] .navbar-brand span {-webkit-text-fill-color:var(--text)}
 [data-theme=light] #mainNav {background:#f8fbfcf2}
 [data-theme=light] #mainNav .nav-link {color:var(--muted)!important}
@@ -67,7 +68,7 @@ html[data-theme=light] {
   color:var(--teal);background:#dbf3ee;border-color:var(--border-teal)
 }
 [data-theme=light] .steps li span {animation:none}
-[data-theme=light] .work-tech li,[data-theme=light] .footer .text-white-50 {color:var(--muted)!important}
+[data-theme=light] .work-tech li {color:var(--muted)!important}
 [data-theme=light] #quick-view {background:var(--bg)}
 [data-theme=light] .screen {background:#e2edf0}
 [data-theme=light] :is(.viewer button,.viewer a):focus-visible {outline-color:var(--teal)}
@@ -84,10 +85,6 @@ html[data-theme=light] {
 .skip-link:focus {transform:none}
 main:focus {outline:none}
 :focus-visible {outline:3px solid var(--teal);outline-offset:3px}
-.footer li a {display:inline-block;padding-block:6px}
-.footer .text-white-50 {color:#afbfcb!important}
-.footer .mt-3 a {display:inline-grid;place-items:center;min-width:36px;min-height:36px}
-.footer .h6 {color:var(--text)}
 .card-img-top,.img-fluid {height:auto}
 .navbar-toggler,.theme-switch {min-height:42px}
 #mainNav .nav-link {display:block}
@@ -101,4 +98,3 @@ main:focus {outline:none}
 #mainNav,.card {backdrop-filter:none;-webkit-backdrop-filter:none}
 #mainNav {background:var(--bg)}
 [data-theme=light] #mainNav {background:var(--bg)}
-@media(max-width:575px){#story .row {margin-inline:0} #story .row > div {padding-inline:0}}
