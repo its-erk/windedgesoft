@@ -2,8 +2,8 @@
   padding-top:clamp(125px,10vw,165px);
   background:radial-gradient(ellipse at 50% 0%,#0e2c36,transparent 65%);
 }
-.enquiry-intro {text-align:center;margin-bottom:clamp(30px,3.5vw,54px)}
-.enquiry-intro h1 {font-size:clamp(36px,4.6vw,70px);letter-spacing:-.055em;font-weight:650;margin:16px 0 12px}
+.enquiry-intro {text-align:left;margin-bottom:clamp(30px,3.5vw,54px)}
+.enquiry-intro h1 {font-size:clamp(40px,5.2vw,80px);line-height:1.08;letter-spacing:-.055em;font-weight:650;margin:16px 0 12px}
 .enquiry-intro h1 span,.direct-link i,#enquiry-success i {color:var(--teal)}
 .enquiry-intro p,.next-steps p,#enquiry-success p {color:var(--muted);line-height:1.7}
 .enquiry-layout {display:grid;grid-template-columns:1.65fr 1fr;gap:clamp(20px,3vw,50px);align-items:start}
@@ -68,3 +68,14 @@
 }
 .enquiry-intro a {text-underline-offset:4px}
 #direct-contact {scroll-margin-top:100px}
+
+.enquiry-panel {box-shadow:0 18px 70px #0612170d}
+.service-options span {transition:border-color .2s,background-color .2s}
+#service-example,.brief-tools {margin-top:16px;color:var(--muted);font-size:14px}
+#service-example {border-left:3px solid var(--teal);padding:10px 16px;background:color-mix(in srgb,var(--teal) 5%,transparent);line-height:1.65}
+#service-example strong {display:block;color:var(--teal)}
+.brief-tools:not([hidden]) {display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.brief-tools button {background:none;border:0;padding:0;color:var(--teal);font-weight:600}
+.brief-tools button:hover {text-decoration:underline}
+#message-length {margin-left:auto;font-variant-numeric:tabular-nums}
+@media(max-width:1070px){.enquiry-intro {max-width:740px;margin-inline:auto}}

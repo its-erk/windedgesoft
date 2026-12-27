@@ -10,8 +10,56 @@
     const field = name => form.elements.namedItem(name);
     let current = 0;
 
+    const examples = {
+        'Website': 'We run a guesthouse and want visitors to compare rooms, see prices and request a booking from their phones.',
+        'Web application': 'Our tutors need a shared calendar where students can book a lesson and reschedule it themselves.',
+        'Business system': 'We track stock in two shops. Each manager needs to record deliveries and see which items need reordering.',
+        'Mobile app': 'Our field team needs to log visits offline and sync notes when they reconnect.',
+        'API integration': 'We want our checkout to match M-Pesa payments to orders and send customers a receipt.',
+        'Something else': 'Our team copies orders between spreadsheets every day. We’d like help finding a simpler way.'
+    };
+    const message = field('message');
+    const sample = document.querySelector('#service-example');
+    const useExample = document.querySelector('#use-example');
+    const counter = document.querySelector('#message-length');
+    const originalSubject = field('subject').value;
+    const originalHint = message.placeholder;
+    let productExample = '';
+    function updateTools() {
+        counter.textContent = message.value.length + ' / ' + message.maxLength;
+        useExample.hidden = message.value.length > 0;
+    }
+    function updateExample() {
+        const example = productExample || examples[field('service').value];
+        sample.hidden = !example;
+        message.placeholder = example || originalHint;
+        if (example) {
+            const heading = document.createElement('strong');
+            heading.textContent = 'Example brief';
+            sample.replaceChildren(heading, example);
+        }
+        updateTools();
+    }
+    useExample.parentElement.hidden = false;
+    useExample.addEventListener('click', () => {
+        if (message.value) return;
+        message.value = message.placeholder;
+        message.focus();
+        updateTools();
+    });
+    message.addEventListener('input', updateTools);
+    form.querySelectorAll('[name="service"]').forEach(input => {
+        input.addEventListener('change', () => {
+            productExample = '';
+            field('subject').value = originalSubject;
+            document.querySelector('.enquiry-intro h1 span').textContent = 'your project.';
+            updateExample();
+        });
+    });
+
     function showStep(index, focus = true) {
         current = index;
+        updateExample();
         status.hidden = true;
         progress.hidden = false;
         success.hidden = true;
@@ -108,7 +156,9 @@
         field('subject').value = name + ' enquiry from the Windedgesoft website';
         document.querySelector('.enquiry-intro h1 span').textContent = name + '.';
         document.querySelector('.enquiry-intro p').firstChild.textContent = 'Tell us what your team needs, or ';
-        field('message').placeholder = 'We’d like to use ' + name + ' to…';
+        productExample = product === 'velora'
+            ? 'We’d like to use Velora to issue monthly invoices and track overdue accounts.'
+            : 'We’d like to use Sentinel to monitor our websites and track certificate renewals.';
         showStep(1, false);
     } else {
         showStep(0, false);
