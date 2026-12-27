@@ -21,7 +21,6 @@
     action.href = link.href;
     action.target = link.target || '_self';
     action.textContent = link.textContent;
-    modal.querySelector('.open-case').href = row.querySelector('.work-links a:last-child').href;
     devices.forEach((button,i) => button.setAttribute('aria-pressed', i === device));
   }
 

@@ -5,8 +5,6 @@ Instead of zipping the whole folder, this script finds which files the site
 actually uses and packs only those. It starts from your pages (*.html, *.php,
 robots.txt, sitemap.xml, favicons), follows every CSS/HTML/JS reference to
 other files (images, fonts, scripts, stylesheets), and leaves the rest behind.
-That drops things like the thousands of unused Font Awesome SVGs, Bootstrap
-source maps and unused images.
 
 Your original folder is never modified. Image shrinking, domain replacement
 and source-map clean-up are applied to the copy inside the zip only.

@@ -7,16 +7,6 @@ document.addEventListener("DOMContentLoaded", () => {
         yearElement.textContent = new Date().getFullYear();
     }
 
-    // Local review only. Keep the proposed testimonial off the published site.
-    if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) || location.protocol === "file:") {
-        document.querySelector(".client-quotes")?.insertAdjacentHTML("afterbegin", `
-        <figure>
-          <strong class="review-note">Draft for David’s review</strong>
-          <blockquote>On match days, I need to publish predictions quickly. Windedgesoft made it easy for me to post a pick and for our members to find it on their phones.</blockquote>
-          <figcaption><span aria-hidden="true">DG</span><div>David Gore<small>Owner, Sportivoio</small></div></figcaption>
-        </figure>`);
-    }
-
     const nav = document.querySelector('#mainNav');
     const toggle = nav.querySelector('.theme-switch');
     const menu = nav.querySelector('.product-menu');
@@ -57,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
     nav.append(marker);
     const sections = ['services','projects'].map(id=>document.getElementById(id)).filter(Boolean);
     const page = location.pathname.split('/').pop();
-    const fixedPage = page.startsWith('case-') ? 'projects' : {'velora.html':'products','sentinel.html':'products','project.html':'projects','about.html':'about','contact.html':'contact'}[page];
+    const fixedPage = {'velora.html':'products','sentinel.html':'products','about.html':'about','contact.html':'contact'}[page];
     let active;
     let pending = false;
     function update() {

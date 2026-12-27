@@ -47,7 +47,7 @@ html[data-theme=light] {
   --bs-body-color:var(--text);
   --bs-body-bg:var(--bg);
 }
-[data-theme=light] :is(body,section h2,.card-title,.team-body h5,.footer h5,.footer h6,.hero.text-light,.actions a+a,.open-case,.work-links a:not(.btn),.btn-outline-light,.btn-outline-primary) {color:var(--text)!important}
+[data-theme=light] :is(body,section h2,.card-title,.team-body h5,.footer h5,.footer h6,.hero.text-light,.actions a+a,.work-links a:not(.btn),.btn-outline-light,.btn-outline-primary) {color:var(--text)!important}
 [data-theme=light] .navbar-brand span {-webkit-text-fill-color:var(--text)}
 [data-theme=light] #mainNav {background:#f8fbfcf2}
 [data-theme=light] #mainNav .nav-link {color:var(--muted)!important}
@@ -55,7 +55,7 @@ html[data-theme=light] {
 [data-theme=light] #mainNav .navbar-toggler {filter:invert(1)}
 [data-theme=light] #mainNav .navbar-collapse {background:transparent}
 @media(max-width:991px){[data-theme=light] #mainNav .navbar-collapse {background:white}}
-[data-theme=light] :is(.hero,.case-hero,.intro,#contact-form-section,.product-intro) {
+[data-theme=light] :is(.hero,.intro,#contact-form-section,.product-intro) {
   background:radial-gradient(ellipse at 73% 24%,#d7f4f0,transparent 62%),var(--bg)!important;
 }
 [data-theme=light] :is(.btn-primary,.btn-primary:focus,.actions a:first-child) {color:white;background:var(--teal)}
@@ -67,7 +67,6 @@ html[data-theme=light] {
 }
 [data-theme=light] .steps li span {animation:none}
 [data-theme=light] .work-tech li,[data-theme=light] .footer .text-white-50 {color:var(--muted)!important}
-[data-theme=light] .review-note {color:#805000}
 [data-theme=light] #quick-view {background:var(--bg)}
 [data-theme=light] .screen {background:#e2edf0}
 [data-theme=light] :is(.viewer button,.viewer a):focus-visible {outline-color:var(--teal)}
