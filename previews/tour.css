@@ -1,0 +1,15 @@
+.tour {
+  position:fixed;z-index:32;bottom:16px;right:16px;
+  max-width:min(550px,calc(100% - 32px));
+  padding:6px;display:flex;align-items:center;gap:6px;
+  background:#102030;color:white;box-shadow:0 6px 24px #00142630;
+  border:1px solid #ffffff25;border-radius:14px;font:500 14px/1.45 system-ui,sans-serif;
+}
+.tour span:empty {display:none}
+.tour span {padding:8px}
+.tour button {background:#59efd1;color:#07151c;border:none;border-radius:9px;padding:12px;white-space:nowrap;cursor:pointer;font:600 14px system-ui}
+.tour .end {color:white;background:transparent;font-size:20px;padding:8px}
+body:has(.tour) main::after {content:"";display:block;height:150px}
+@media(max-width:520px){
+  .tour {right:8px;bottom:8px;max-width:calc(100% - 16px);font-size:13px}
+}

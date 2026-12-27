@@ -1,0 +1,70 @@
+#contact-form-section {
+  padding-top:clamp(125px,10vw,165px);
+  background:radial-gradient(ellipse at 50% 0%,#0e2c36,transparent 65%);
+}
+.enquiry-intro {text-align:center;margin-bottom:clamp(30px,3.5vw,54px)}
+.enquiry-intro h1 {font-size:clamp(36px,4.6vw,70px);letter-spacing:-.055em;font-weight:650;margin:16px 0 12px}
+.enquiry-intro h1 span,.direct-link i,#enquiry-success i {color:var(--teal)}
+.enquiry-intro p,.next-steps p,#enquiry-success p {color:var(--muted);line-height:1.7}
+.enquiry-layout {display:grid;grid-template-columns:1.65fr 1fr;gap:clamp(20px,3vw,50px);align-items:start}
+.enquiry-panel {border:1px solid var(--border);border-radius:18px;background:var(--bg-card);padding:clamp(22px,2.6vw,40px);min-width:0}
+.enquiry-progress {display:flex;list-style:none;padding:0;margin:0 0 32px;gap:12px}
+.enquiry-progress li {display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px}
+.enquiry-progress li:not(:last-child) {flex:1}
+.enquiry-progress li:not(:last-child)::after {content:'';flex:1;height:1px;background:var(--border)}
+.enquiry-progress span {display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--border)}
+.enquiry-progress [aria-current],.enquiry-progress .complete {color:var(--teal)}
+.enquiry-progress [aria-current] span,.enquiry-progress .complete span {background:var(--teal);color:var(--bg);font-weight:600}
+.enquiry-progress li.complete::after {background:var(--teal)}
+#contactForm fieldset {margin:0 0 26px}
+#contactForm legend {float:none;font-size:clamp(21px,2vw,30px);font-weight:600;line-height:1.25;letter-spacing:-.04em;margin-bottom:20px}
+#contactForm :is(legend,input,textarea,select),#enquiry-success h2,#formStatus {scroll-margin-top:140px}
+#contactForm legend:focus,#enquiry-success h2:focus {outline:none}
+.service-options,.field-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.service-options label {position:relative;cursor:pointer}
+.service-options input {position:absolute;right:15px;top:50%;transform:translateY(-50%);accent-color:var(--teal);width:16px;height:16px;cursor:pointer;color-scheme:dark}
+.service-options span {display:flex;align-items:center;gap:12px;border:1px solid #33404c;border-radius:12px;background:#131f2a;padding:18px 38px 18px 16px;font-size:15px;min-height:78px;height:100%}
+.service-options i {color:var(--teal);font-size:19px;width:23px;text-align:center}
+.service-options label:hover span,.service-options input:checked + span {background:#13302f;border-color:var(--teal)}
+.service-options input:focus-visible + span {outline:2px solid white;outline-offset:3px}
+.enquiry-actions,.brief div,.direct-link {display:flex;align-items:center;justify-content:space-between;gap:10px}
+#cf-next,#cf-submit {margin-left:auto}
+#contactForm label[for] {font-size:14px;margin-bottom:8px}
+#contactForm :is(.form-select,.form-control) {min-height:48px;border-radius:9px}
+#contactForm textarea {resize:vertical}
+#contactForm small,.field-hint,.brief p {color:var(--muted)}
+.field-pair,.field-hint {margin-top:18px}
+.field-hint {font-size:13px;line-height:1.65;margin-bottom:0}
+.brief {margin-top:22px;background:#09131c;padding:18px;border-radius:10px;font-size:14px}
+.brief p {margin:10px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.brief button,.direct-link button {border:0;background:transparent;color:var(--teal);padding:0}
+.brief button:hover,.contact-aside a:hover {text-decoration:underline}
+#formStatus {color:#ffb9b0}
+#enquiry-success i {font-size:32px;margin-bottom:16px}
+#contact-form-section .contact-aside h2 {font-size:clamp(21px,1.7vw,27px);margin:0 0 16px}
+.direct-link {min-height:60px;border-top:1px solid var(--border);font-size:clamp(13px,1.05vw,16px)}
+.contact-aside a {text-decoration:none}
+.direct-link a {display:flex;align-items:center;gap:12px;color:var(--text);overflow-wrap:anywhere}
+.direct-link i {font-size:18px;width:20px}
+.direct-link button {height:42px;min-width:36px}
+.direct-link button i {color:var(--muted);font-size:15px}
+.direct-link button:hover i,#copy-status {color:var(--teal)}
+#copy-status {font-size:13px}
+.next-steps {margin:32px 12px 0;font-size:15px}
+@media(max-width:1070px){
+  .enquiry-layout {grid-template-columns:1fr;max-width:740px;margin:auto}
+  .direct-link {font-size:15px}
+}
+@media(max-width:600px){
+  .enquiry-panel {padding:20px 16px}
+  .enquiry-progress {justify-content:space-between;margin-bottom:24px;gap:6px}
+  .enquiry-progress li {font-size:12px;gap:5px}
+  .enquiry-progress span {height:23px;width:23px}
+  .service-options,.field-pair {grid-template-columns:1fr;gap:10px}
+  .service-options span {min-height:54px;padding:12px 38px 12px 14px}
+  .enquiry-actions .btn {font-size:14px;padding:12px 14px}
+  .direct-link {font-size:13px;gap:4px}
+  .direct-link a {gap:6px}
+}
+.enquiry-intro a {text-underline-offset:4px}
+#direct-contact {scroll-margin-top:100px}

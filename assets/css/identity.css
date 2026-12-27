@@ -1,0 +1,104 @@
+/* Shared navigation */
+.theme-switch {
+  display:grid;place-items:center;flex:none;width:42px;height:42px;border:1px solid var(--border);
+  border-radius:50%;color:var(--text);background:var(--bg-card);margin-left:auto;
+}
+.theme-switch:hover {color:var(--teal);border-color:var(--teal)}
+.product-menu {position:relative}
+.product-menu summary {list-style:none;cursor:pointer}
+.product-menu summary::-webkit-details-marker {display:none}
+.product-menu summary i {font-size:.7em;margin-left:4px}
+.product-menu[open] summary i {transform:rotate(180deg)}
+.product-menu div {background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:6px}
+.product-menu a {display:block;padding:12px 15px;color:var(--text);font-size:15px;text-decoration:none;font-weight:600}
+.product-menu small {display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:3px}
+.product-menu a:hover,.product-menu a:focus-visible {background:var(--bg-soft);border-radius:9px;color:var(--teal)}
+@media(min-width:992px){
+  .theme-switch {order:3;margin-left:16px}
+  #mainNav .navbar-nav li:first-child {margin-left:auto}
+  #mainNav .nav-link {white-space:nowrap;margin-left:clamp(6px,1.35vw,24px)}
+  .product-menu div {position:absolute;left:50%;transform:translateX(-45%);top:calc(100% + 12px);width:225px;box-shadow:var(--shadow)}
+}
+@media(max-width:991px){
+  #mainNav .navbar-toggler {margin-left:12px}
+  #mainNav .navbar-collapse {max-height:calc(100dvh - 100px);overflow:auto}
+}
+@media(max-width:400px){
+  #mainNav .navbar-brand {margin-right:4px}
+  #mainNav .navbar-brand span {font-size:17px}
+  #mainNav .navbar-toggler {margin-left:8px;padding:5px 8px}
+  #mainNav .theme-switch {width:38px;height:38px}
+}
+
+/* The dark palette is the default. Light mode keeps the product art intact. */
+html[data-theme=light] {
+  color-scheme:light;
+  --bg:#f8fbfc;
+  --bg-dark:#eaf1f4;
+  --bg-soft:#edf4f6;
+  --bg-card:#fff;
+  --text:#102332;
+  --muted:#465e6c;
+  --teal:#006e60;
+  --gold:#006458;
+  --border:#ccdce2;
+  --border-teal:#82bbb4;
+  --shadow:0 14px 38px #16344815;
+  --bs-body-color:var(--text);
+  --bs-body-bg:var(--bg);
+}
+[data-theme=light] :is(body,section h2,.card-title,.team-body h5,.footer h5,.footer h6,.hero.text-light,.actions a+a,.open-case,.work-links a:not(.btn),.btn-outline-light,.btn-outline-primary) {color:var(--text)!important}
+[data-theme=light] .navbar-brand span {-webkit-text-fill-color:var(--text)}
+[data-theme=light] #mainNav {background:#f8fbfcf2}
+[data-theme=light] #mainNav .nav-link {color:var(--muted)!important}
+[data-theme=light] #mainNav :is(.nav-link.active,.nav-link:hover,[data-nav=contact]) {color:var(--teal)!important}
+[data-theme=light] #mainNav .navbar-toggler {filter:invert(1)}
+[data-theme=light] #mainNav .navbar-collapse {background:transparent}
+@media(max-width:991px){[data-theme=light] #mainNav .navbar-collapse {background:white}}
+[data-theme=light] :is(.hero,.case-hero,.intro,#contact-form-section,.product-intro) {
+  background:radial-gradient(ellipse at 73% 24%,#d7f4f0,transparent 62%),var(--bg)!important;
+}
+[data-theme=light] :is(.btn-primary,.btn-primary:focus,.actions a:first-child) {color:white;background:var(--teal)}
+[data-theme=light] :is(.btn-primary:hover,.actions a:first-child:hover) {background:#00564b}
+[data-theme=light] #services {background:var(--bg-soft)}
+[data-theme=light] :is(.service-card,.enquiry-panel,.motion-toggle,.viewer button,.service-options span) {background:var(--bg-card);color:var(--text);border-color:var(--border)}
+[data-theme=light] :is(.steps span,.client-quotes figcaption span,.viewer button[aria-pressed=true],.viewer button:hover,.service-options label:hover span,.service-options input:checked + span) {
+  color:var(--teal);background:#dbf3ee;border-color:var(--border-teal)
+}
+[data-theme=light] .steps li span {animation:none}
+[data-theme=light] .work-tech li,[data-theme=light] .footer .text-white-50 {color:var(--muted)!important}
+[data-theme=light] .review-note {color:#805000}
+[data-theme=light] #quick-view {background:var(--bg)}
+[data-theme=light] .screen {background:#e2edf0}
+[data-theme=light] :is(.viewer button,.viewer a):focus-visible {outline-color:var(--teal)}
+[data-theme=light] .enquiry-progress :is([aria-current],.complete) span {color:white}
+[data-theme=light] .service-options input:focus-visible + span {outline-color:var(--teal)}
+[data-theme=light] :is(.form-select,.form-control,.form-select option,.brief) {color-scheme:light;color:var(--text);background-color:var(--bg-soft)}
+[data-theme=light] .form-control::placeholder {opacity:1}
+[data-theme=light] #formStatus {color:#a52227}
+[data-theme=light] section + section {border-color:var(--border)}
+[data-theme=light] ::selection {background:#a8e4dc;color:var(--text)}
+.switching-theme *, .switching-theme *::before, .switching-theme *::after {transition:none!important}
+
+.skip-link {position:fixed;left:16px;top:8px;z-index:2000;transform:translateY(-160%);padding:14px;background:var(--bg-card);color:var(--text);border-radius:8px}
+.skip-link:focus {transform:none}
+main:focus {outline:none}
+:focus-visible {outline:3px solid var(--teal);outline-offset:3px}
+.footer li a {display:inline-block;padding-block:6px}
+.footer .text-white-50 {color:#afbfcb!important}
+.footer .mt-3 a {display:inline-grid;place-items:center;min-width:36px;min-height:36px}
+.footer .h6 {color:var(--text)}
+.card-img-top,.img-fluid {height:auto}
+.navbar-toggler,.theme-switch {min-height:42px}
+#mainNav .nav-link {display:block}
+[hidden] {display:none!important}
+@media(max-width:991px){
+  #mainNav .nav-link {min-height:44px}
+  .navbar-collapse.show {display:block}
+}
+@media(prefers-reduced-motion:no-preference){.motion-toggle {transition:color .15s}}
+/* Keep the fixed header inexpensive when scrolling long pages. */
+#mainNav,.card {backdrop-filter:none;-webkit-backdrop-filter:none}
+#mainNav {background:var(--bg)}
+[data-theme=light] #mainNav {background:var(--bg)}
+@media(max-width:575px){#story .row {margin-inline:0} #story .row > div {padding-inline:0}}

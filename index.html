@@ -4,10 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Windedgesoft | Custom Web Applications &amp; Business Systems in Kenya</title>
+  <meta name="theme-color" content="#070b10">
+  <script>
+    try {
+      if (localStorage.getItem('windedgesoft-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('meta[name="theme-color"]').content = '#f8fbfc';
+      }
+    } catch {}
+  </script>
   <meta name="description" content="Windedgesoft builds custom web applications, dashboards, APIs and business systems for organizations in Kenya. See our work and get in touch.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://its-erk.github.io/windedgesoft/">
-  <meta name="theme-color" content="#061018">
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
@@ -15,14 +23,15 @@
   <meta property="og:title" content="Windedgesoft | Custom Web Applications &amp; Business Systems in Kenya">
   <meta property="og:description" content="Windedgesoft builds custom web applications, dashboards, APIs and business systems for organizations in Kenya. See our work and get in touch.">
   <meta property="og:url" content="https://its-erk.github.io/windedgesoft/">
-  <meta property="og:image" content="https://its-erk.github.io/windedgesoft/assets/img/logo.png">
-  <meta property="og:image:alt" content="Windedgesoft logo">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://its-erk.github.io/windedgesoft/assets/img/share-studio.jpg">
+  <meta property="og:image:alt" content="Windedgesoft software studio in Kenya">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@windedgesoft">
   <meta name="twitter:title" content="Windedgesoft | Custom Web Applications &amp; Business Systems in Kenya">
   <meta name="twitter:description" content="Windedgesoft builds custom web applications, dashboards, APIs and business systems for organizations in Kenya. See our work and get in touch.">
-  <meta name="twitter:image" content="https://its-erk.github.io/windedgesoft/assets/img/logo.png">
+  <meta name="twitter:image" content="https://its-erk.github.io/windedgesoft/assets/img/share-studio.jpg">
 
+  <link rel="preload" as="image" href="assets/img/knot.webp" imagesrcset="assets/img/knot-phone.webp 520w, assets/img/knot-small.webp 700w, assets/img/knot.webp 1200w" imagesizes="(max-width:480px) 260px, (max-width:760px) 440px, min(51vw,755px)" fetchpriority="high">
   <!-- Favicons -->
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon_io/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon_io/favicon-16x16.png">
@@ -49,29 +58,35 @@
 </script>
 
 <!-- Bootstrap -->
-<link href="assets/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<link href="assets/css/layout.min.css" rel="stylesheet">
 <!-- FontAwesome -->
-<link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="assets/css/icons.css">
 <!-- Custom Theme -->
 <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/studio.css">
+  <link rel="stylesheet" href="assets/css/identity.css">
+  <noscript><style>.zoom-label{display:none}</style></noscript>
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <!-- Navbar -->
 <nav class="navbar navbar-expand-lg navbar-dark shadow-sm fixed-top" id="mainNav">
   <div class="container-fluid">
 
-    <a class="navbar-brand d-flex align-items-center" href="./">
-      <img src="assets/img/logo_icon.png" width="40" height="40" alt="" class="me-2">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="assets/img/brand-icon.webp" width="40" height="40" alt="" class="me-2">
       <span class="fw-semibold">Windedgesoft</span>
     </a>
 
+    <button type="button" class="theme-switch" aria-label="Switch to light mode" hidden>
+      <i class="fas fa-sun" aria-hidden="true"></i>
+    </button>
     <button class="navbar-toggler" type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarSupportedContent"
+
+
             aria-controls="navbarSupportedContent"
             aria-expanded="false"
             aria-label="Toggle navigation">
@@ -82,15 +97,25 @@
       <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
 
         <li class="nav-item">
-          <a class="nav-link" href="./" data-nav="home">Home</a>
+          <a class="nav-link" href="index.html" data-nav="home">Home</a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link" href="./#services" data-nav="services">Services</a>
+          <a class="nav-link" href="index.html#services" data-nav="services">Services</a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link" href="./#projects" data-nav="projects">Projects</a>
+          <a class="nav-link" href="index.html#projects" data-nav="projects">Projects</a>
+        </li>
+
+        <li class="nav-item">
+          <details class="product-menu">
+            <summary class="nav-link" data-nav="products">Products <i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+            <div>
+              <a href="velora.html">Velora<small>Billing and invoicing</small></a>
+              <a href="sentinel.html">Sentinel<small>Service monitoring</small></a>
+            </div>
+          </details>
         </li>
 
         <li class="nav-item">
@@ -105,6 +130,7 @@
     </div>
   </div>
 </nav>
+<main id="main-content" tabindex="-1">
 
 
 <section class="intro" aria-labelledby="intro-title">
@@ -118,10 +144,9 @@
         <a href="#projects">View our work <span aria-hidden="true">↓</span></a>
       </div>
     </div>
-    <canvas id="knot" width="1500" height="1500" aria-hidden="true"></canvas>
+    <img id="knot" src="assets/img/knot.webp" srcset="assets/img/knot-phone.webp 520w, assets/img/knot-small.webp 700w, assets/img/knot.webp 1200w" sizes="(max-width:480px) 260px, (max-width:760px) 440px, min(51vw,755px)" width="1200" height="1200" fetchpriority="high" alt="">
   </div>
 </section>
-<script src="assets/js/knot.js" defer></script>
 
 <section id="services">
     <div class="container text-center">
@@ -133,11 +158,11 @@
                 <div class="card h-100 shadow-sm service-card">
 
                     <div class="card-body text-center">
-                        <i class="fas fa-window-restore fa-2x text-primary mb-3"></i>
+                        <i class="fas fa-window-restore fa-2x text-primary mb-3" aria-hidden="true"></i>
 
-                        <h5 class="card-title">
+                        <h3 class="h5 card-title">
                             Web applications
-                        </h5>
+                        </h3>
 
                         <p class="card-text">
                             Give customers a self-service portal or track orders, sales and inventory in one dashboard.
@@ -151,11 +176,11 @@
                 <div class="card h-100 shadow-sm service-card">
 
                     <div class="card-body text-center">
-                        <i class="fas fa-mobile-screen-button fa-2x text-primary mb-3"></i>
+                        <i class="fas fa-mobile-screen-button fa-2x text-primary mb-3" aria-hidden="true"></i>
 
-                        <h5 class="card-title">
+                        <h3 class="h5 card-title">
                             Mobile apps
-                        </h5>
+                        </h3>
 
                         <p class="card-text">
                             Help teams in the field capture data, check records and share updates from their phones.
@@ -169,11 +194,11 @@
                 <div class="card h-100 shadow-sm service-card">
 
                     <div class="card-body text-center">
-                        <i class="fas fa-server fa-2x text-primary mb-3"></i>
+                        <i class="fas fa-server fa-2x text-primary mb-3" aria-hidden="true"></i>
 
-                        <h5 class="card-title">
+                        <h3 class="h5 card-title">
                             Backend systems &amp; APIs
-                        </h5>
+                        </h3>
 
                         <p class="card-text">
                             Connect the tools you already use and automate data transfers between systems.
@@ -197,8 +222,9 @@
     </header>
     <article class="work-row" id="velora" style="--wash:#246e72">
       <a class="device-stage" href="previews/velora/index.html" aria-label="Try preview for Velora">
-        <span class="laptop"><img src="assets/img/our_projects/velora-desktop.webp" loading="lazy" width="1440" height="936" alt="Velora desktop"></span>
-        <span class="phone"><img src="assets/img/our_projects/velora-mobile.webp" loading="lazy" width="412" height="880" alt="Velora mobile"></span>
+        <span class="laptop"><img src="assets/img/our_projects/velora-desktop.webp" srcset="assets/img/our_projects/velora-desktop-thumb.webp 720w, assets/img/our_projects/velora-desktop.webp 1440w" sizes="min(68vw,510px)" loading="lazy" width="1440" height="936" alt="Velora desktop"></span>
+        <span class="phone"><img src="assets/img/our_projects/velora-mobile.webp" srcset="assets/img/our_projects/velora-mobile-thumb.webp 260w, assets/img/our_projects/velora-mobile.webp 412w" sizes="min(17vw,130px)" loading="lazy" width="412" height="880" alt="Velora mobile"></span>
+        <span class="zoom-label"><i class="fas fa-expand" aria-hidden="true"></i> Quick view</span>
       </a>
       <div class="work-info">
         <span class="work-category">01 &nbsp; / &nbsp; Billing and invoicing</span>
@@ -207,14 +233,16 @@
         <ul class="work-tech"><li>PHP</li><li>MariaDB</li><li>JavaScript</li></ul>
         <div class="work-links">
           <a class="btn btn-primary" href="previews/velora/index.html">Try preview <span aria-hidden="true">→</span></a>
-          <a href="project.html?id=velora">Case study <span aria-hidden="true">→</span></a>
+          <a class="product-page-link" href="velora.html">Explore Velora</a>
+          <a href="case-velora.html">Case study <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </article>
     <article class="work-row" id="sentinel" style="--wash:#264d78">
       <a class="device-stage" href="previews/sentinel/index.html" aria-label="Try preview for Sentinel">
-        <span class="laptop"><img src="assets/img/our_projects/sentinel-desktop.webp" loading="lazy" width="1440" height="936" alt="Sentinel desktop"></span>
-        <span class="phone"><img src="assets/img/our_projects/sentinel-mobile.webp" loading="lazy" width="412" height="880" alt="Sentinel mobile"></span>
+        <span class="laptop"><img src="assets/img/our_projects/sentinel-desktop.webp" srcset="assets/img/our_projects/sentinel-desktop-thumb.webp 720w, assets/img/our_projects/sentinel-desktop.webp 1440w" sizes="min(68vw,510px)" loading="lazy" width="1440" height="936" alt="Sentinel desktop"></span>
+        <span class="phone"><img src="assets/img/our_projects/sentinel-mobile.webp" srcset="assets/img/our_projects/sentinel-mobile-thumb.webp 260w, assets/img/our_projects/sentinel-mobile.webp 412w" sizes="min(17vw,130px)" loading="lazy" width="412" height="880" alt="Sentinel mobile"></span>
+        <span class="zoom-label"><i class="fas fa-expand" aria-hidden="true"></i> Quick view</span>
       </a>
       <div class="work-info">
         <span class="work-category">02 &nbsp; / &nbsp; Service monitoring</span>
@@ -223,14 +251,16 @@
         <ul class="work-tech"><li>PHP</li><li>MySQL</li><li>OpenSSL</li></ul>
         <div class="work-links">
           <a class="btn btn-primary" href="previews/sentinel/index.html">Try preview <span aria-hidden="true">→</span></a>
-          <a href="project.html?id=sentinel">Case study <span aria-hidden="true">→</span></a>
+          <a class="product-page-link" href="sentinel.html">Explore Sentinel</a>
+          <a href="case-sentinel.html">Case study <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </article>
     <article class="work-row" id="sportivoio" style="--wash:#145335">
       <a class="device-stage" href="https://sportivoio.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit website for Sportivoio">
-        <span class="laptop"><img src="assets/img/our_projects/sportivoio-desktop.webp" loading="lazy" width="1440" height="936" alt="Sportivoio desktop"></span>
-        <span class="phone"><img src="assets/img/our_projects/sportivoio-mobile.webp" loading="lazy" width="412" height="880" alt="Sportivoio mobile"></span>
+        <span class="laptop"><img src="assets/img/our_projects/sportivoio-desktop.webp" srcset="assets/img/our_projects/sportivoio-desktop-thumb.webp 720w, assets/img/our_projects/sportivoio-desktop.webp 1440w" sizes="min(68vw,510px)" loading="lazy" width="1440" height="936" alt="Sportivoio desktop"></span>
+        <span class="phone"><img src="assets/img/our_projects/sportivoio-mobile.webp" srcset="assets/img/our_projects/sportivoio-mobile-thumb.webp 260w, assets/img/our_projects/sportivoio-mobile.webp 412w" sizes="min(17vw,130px)" loading="lazy" width="412" height="880" alt="Sportivoio mobile"></span>
+        <span class="zoom-label"><i class="fas fa-expand" aria-hidden="true"></i> Quick view</span>
       </a>
       <div class="work-info">
         <span class="work-category">03 &nbsp; / &nbsp; Football predictions</span>
@@ -239,14 +269,15 @@
         <ul class="work-tech"><li>PHP</li><li>MySQL</li><li>M-Pesa</li></ul>
         <div class="work-links">
           <a class="btn btn-primary" href="https://sportivoio.com/" target="_blank" rel="noopener noreferrer">Visit website <span aria-hidden="true">↗</span></a>
-          <a href="project.html?id=sportivoio">Case study <span aria-hidden="true">→</span></a>
+          <a href="case-sportivoio.html">Case study <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </article>
     <article class="work-row" id="avizitrack" style="--wash:#3e528a">
       <a class="device-stage" href="https://aviziinvestment.co.ke/" target="_blank" rel="noopener noreferrer" aria-label="Visit Avizi Investment for AviziTrack">
-        <span class="laptop"><img src="assets/img/our_projects/avizitrack-desktop.webp" loading="lazy" width="1440" height="936" alt="AviziTrack desktop"></span>
-        <span class="phone"><img src="assets/img/our_projects/avizitrack-mobile.webp" loading="lazy" width="412" height="880" alt="AviziTrack mobile"></span>
+        <span class="laptop"><img src="assets/img/our_projects/avizitrack-desktop.webp" srcset="assets/img/our_projects/avizitrack-desktop-thumb.webp 720w, assets/img/our_projects/avizitrack-desktop.webp 1440w" sizes="min(68vw,510px)" loading="lazy" width="1440" height="936" alt="AviziTrack desktop"></span>
+        <span class="phone"><img src="assets/img/our_projects/avizitrack-mobile.webp" srcset="assets/img/our_projects/avizitrack-mobile-thumb.webp 260w, assets/img/our_projects/avizitrack-mobile.webp 412w" sizes="min(17vw,130px)" loading="lazy" width="412" height="880" alt="AviziTrack mobile"></span>
+        <span class="zoom-label"><i class="fas fa-expand" aria-hidden="true"></i> Quick view</span>
       </a>
       <div class="work-info">
         <span class="work-category">04 &nbsp; / &nbsp; SACCO management</span>
@@ -255,13 +286,35 @@
         <ul class="work-tech"><li>PHP</li><li>MySQL</li><li>JavaScript</li></ul>
         <div class="work-links">
           <a class="btn btn-primary" href="https://aviziinvestment.co.ke/" target="_blank" rel="noopener noreferrer">Visit Avizi Investment <span aria-hidden="true">↗</span></a>
-          <a href="project.html?id=avizitrack">Case study <span aria-hidden="true">→</span></a>
+          <a href="case-avizitrack.html">Case study <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </article>
   </div>
 </section>
-<!-- END PROJECT SHOWCASE -->
+<dialog id="quick-view" aria-labelledby="quick-title">
+  <div class="viewer">
+    <header>
+      <h2 id="quick-title" aria-live="polite"></h2>
+      <div class="device-switch" role="group" aria-label="Screenshot size">
+        <button data-device="desktop">Desktop</button>
+        <button data-device="mobile">Mobile</button>
+      </div>
+      <button class="dismiss" aria-label="Close preview" autofocus>×</button>
+    </header>
+    <div class="screen"><img alt=""></div>
+    <footer>
+      <div class="browse">
+        <button class="previous" aria-label="Previous project">←</button>
+        <span class="view-count"></span>
+        <button class="next" aria-label="Next project">→</button>
+      </div>
+      <a class="open-case" href="case-velora.html">Case study</a>
+      <a class="open-product btn btn-primary" href="previews/velora/index.html" rel="noopener noreferrer">Try preview</a>
+    </footer>
+  </div>
+</dialog>
+
 
 <section class="bg-light" id="how-we-work" aria-labelledby="process-title">
   <div class="studio-wrap">
@@ -318,6 +371,37 @@
   </div>
 </section>
 
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="studio-wrap">
+      <header>
+        <span class="section-kicker">FAQs</span>
+        <h2 id="faq-title">Before we start</h2>
+      </header>
+      <div>
+        <details>
+          <summary>Do I need a detailed brief?</summary>
+          <p>No. Tell us who will use the software and describe one task you want to make easier. A short example of how you handle it today is a good starting point.</p>
+        </details>
+        <details>
+          <summary>How much will my project cost?</summary>
+          <p>Cost depends on the features, integrations and design work involved. If you have a budget in Kenyan shillings, share it in the enquiry. We can help you decide which features to build first and quote for that scope.</p>
+        </details>
+        <details>
+          <summary>How long will it take to launch?</summary>
+          <p>A simple website usually takes less time than an app with payments, permissions and reporting. Tell us about any deadline and we’ll outline milestones and a launch estimate in your proposal.</p>
+        </details>
+        <details>
+          <summary>Can you improve an existing system?</summary>
+          <p>Yes. Tell us what you use now, what’s working and where you’re running into problems. We’ll look at what we can keep, what needs changing and how to connect any new tools.</p>
+        </details>
+        <details>
+          <summary>Do you provide support after launch?</summary>
+          <p>Yes. We can walk your team through the software, monitor it and help with fixes or updates. We’ll agree on the support you need and what it covers before launch.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
 <!-- Final CTA / Contact -->
 <section id="contact" class="text-center bg-white position-relative">
   <div class="container">
@@ -328,23 +412,24 @@
     </p>
     <div class="d-flex justify-content-center flex-wrap gap-3">
       <a href="contact.html" class="btn contact-btn btn-primary rounded-pill">
-        <i class="fas fa-paper-plane me-2"></i> Start a project
+        <i class="fas fa-paper-plane me-2" aria-hidden="true"></i> Start a project
       </a>
       <a href="https://wa.me/254797656305" target="_blank" rel="noopener" class="btn contact-btn btn-outline-primary rounded-pill">
-        <i class="fab fa-whatsapp me-2"></i> Chat on WhatsApp
+        <i class="fab fa-whatsapp me-2" aria-hidden="true"></i> Chat on WhatsApp
       </a>
     </div>
   </div>
 </section>
 
 <!-- Footer -->
+</main>
 <footer class="footer bg-black text-white pt-5 pb-4">
   <div class="container">
     <div class="row">
 
       <div class="col-md-4 mb-4 mb-md-0">
-        <a class="navbar-brand d-flex align-items-center mb-3" href="./">
-      <img src="assets/img/logo_icon.png" width="40" height="40" alt="" class="me-2">
+        <a class="navbar-brand d-flex align-items-center mb-3" href="index.html">
+      <img src="assets/img/brand-icon.webp" width="40" height="40" alt="" class="me-2">
       <span class="fw-semibold">Windedgesoft</span>
     </a>
         <p class="text-white-50 small">
@@ -353,24 +438,26 @@
       </div>
 
       <div class="col-md-4 mb-4 mb-md-0">
-        <h6 class="fw-semibold text-uppercase mb-3">Quick links</h6>
+        <h2 class="h6 fw-semibold text-uppercase mb-3">Quick links</h2>
         <ul class="list-unstyled text-white-50 small">
           <li><a href="about.html" class="text-white-50 text-decoration-none">About</a></li>
-          <li><a href="./#projects" class="text-white-50 text-decoration-none">Projects</a></li>
-          <li><a href="./#testimonials" class="text-white-50 text-decoration-none">Testimonials</a></li>
+          <li><a href="index.html#projects" class="text-white-50 text-decoration-none">Projects</a></li>
+          <li><a href="velora.html" class="text-white-50 text-decoration-none">Velora</a></li>
+          <li><a href="sentinel.html" class="text-white-50 text-decoration-none">Sentinel</a></li>
+          <li><a href="index.html#testimonials" class="text-white-50 text-decoration-none">Testimonials</a></li>
           <li><a href="contact.html" class="text-white-50 text-decoration-none">Contact</a></li>
         </ul>
       </div>
 
       <div class="col-md-4">
-        <h6 class="fw-semibold text-uppercase mb-3">Connect</h6>
+        <h2 class="h6 fw-semibold text-uppercase mb-3">Connect</h2>
         <ul class="list-unstyled text-white-50 small">
-          <li><i class="fas fa-envelope me-2"></i> <a href="mailto:windedgesoft@gmail.com" class="text-white-50 text-decoration-none">windedgesoft@gmail.com</a></li>
-          <li><i class="fas fa-phone me-2"></i> <a href="tel:+254797656305" class="text-white-50 text-decoration-none">+254 797 656 305</a></li>
+          <li><i class="fas fa-envelope me-2" aria-hidden="true"></i> <a href="mailto:windedgesoft@gmail.com" class="text-white-50 text-decoration-none">windedgesoft@gmail.com</a></li>
+          <li><i class="fas fa-phone me-2" aria-hidden="true"></i> <a href="tel:+254797656305" class="text-white-50 text-decoration-none">+254 797 656 305</a></li>
         </ul>
         <div class="mt-3">
-          <a href="https://github.com/its-erk" target="_blank" rel="noopener" class="text-white-50 me-3" aria-label="GitHub"><i class="fab fa-github fa-lg"></i></a>
-          <a href="https://twitter.com/windedgesoft" target="_blank" rel="noopener" class="text-white-50" aria-label="X (Twitter)"><i class="fab fa-x-twitter fa-lg"></i></a>
+          <a href="https://github.com/its-erk" target="_blank" rel="noopener" class="text-white-50 me-3" aria-label="GitHub"><i class="fab fa-github fa-lg" aria-hidden="true"></i></a>
+          <a href="https://twitter.com/windedgesoft" target="_blank" rel="noopener" class="text-white-50" aria-label="X (Twitter)"><i class="fab fa-x-twitter fa-lg" aria-hidden="true"></i></a>
         </div>
       </div>
 
@@ -386,9 +473,8 @@
 <!-- /.footer -->
 
 <!-- REQUIRED SCRIPTS -->
-<!-- Bootstrap -->
-<script src="assets/bootstrap/js/bootstrap.min.js"></script>
 <!-- Windedgesoft.js -->
-<script src="assets/js/windedgesoft.js"></script>
+<script src="assets/js/showcase.js" defer></script>
+<script src="assets/js/windedgesoft.js" defer></script>
 </body>
 </html>

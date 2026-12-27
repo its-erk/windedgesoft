@@ -1,116 +1,135 @@
-document.addEventListener("DOMContentLoaded", () => {
-    const form = document.getElementById("contactForm");
-    if (!form) return;
+(() => {
+    const form = document.querySelector('#contactForm');
+    const steps = [...form.querySelectorAll('fieldset')];
+    const progress = document.querySelector('.enquiry-progress');
+    const back = document.querySelector('#cf-back');
+    const next = document.querySelector('#cf-next');
+    const send = document.querySelector('#cf-submit');
+    const status = document.querySelector('#formStatus');
+    const success = document.querySelector('#enquiry-success');
+    const field = name => form.elements.namedItem(name);
+    let current = 0;
 
-    const status = document.getElementById("formStatus");
-    const submitBtn = document.getElementById("cf-submit");
-    const spinner = document.getElementById("cf-spinner");
-    const icon = document.getElementById("cf-icon");
-    const label = document.getElementById("cf-label");
-
-    const SUCCESS_HTML = "Thanks! Your message has been sent. We will get back to you soon.";
-    const FALLBACK_HTML =
-        'Sorry, we couldn\'t send your message. Please email ' +
-        '<a href="mailto:windedgesoft@gmail.com">windedgesoft@gmail.com</a> ' +
-        'or <a href="https://wa.me/254797656305" target="_blank" rel="noopener">chat with us on WhatsApp</a>.';
-
-    function showStatus(type, html) {
-        status.innerHTML = '<div class="alert alert-' + type + ' mb-4" role="alert">' + html + "</div>";
-        status.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-
-    function clearErrors() {
-        form.querySelectorAll(".is-invalid").forEach((el) => el.classList.remove("is-invalid"));
-        form.querySelectorAll("[data-error-for]").forEach((el) => (el.textContent = ""));
-        status.innerHTML = "";
-    }
-
-    function setFieldErrors(errors) {
-        let first = null;
-        Object.keys(errors).forEach((name) => {
-            const input = form.elements[name];
-            const msg = form.querySelector('[data-error-for="' + name + '"]');
-            if (input) {
-                input.classList.add("is-invalid");
-                first = first || input;
-            }
-            if (msg) msg.textContent = errors[name];
+    function showStep(index, focus = true) {
+        current = index;
+        status.hidden = true;
+        progress.hidden = false;
+        success.hidden = true;
+        form.hidden = false;
+        steps.forEach((step, i) => {
+            step.hidden = i !== index;
+            const item = progress.children[i];
+            if (i === index) item.setAttribute('aria-current', 'step');
+            else item.removeAttribute('aria-current');
+            item.classList.toggle('complete', i < index);
+            item.querySelector('span').textContent = i < index ? '✓' : i + 1;
         });
-        if (first) first.focus();
+        back.hidden = index === 0;
+        next.hidden = index === steps.length - 1;
+        send.hidden = !next.hidden;
+        if (!send.hidden) {
+            const budget = field('budget_KES').valueAsNumber;
+            const amount = Number.isFinite(budget) ? 'KES ' + budget.toLocaleString('en-KE') : 'Budget open';
+            document.querySelector('#brief-summary').textContent =
+                [field('service').value, amount, field('timeline').value].join(' · ');
+            document.querySelector('#brief-description').textContent = field('message').value.trim();
+        }
+        if (focus) steps[index].querySelector('legend').focus();
     }
 
-    function setBusy(busy) {
-        submitBtn.disabled = busy;
-        spinner.classList.toggle("d-none", !busy);
-        icon.classList.toggle("d-none", busy);
-        label.textContent = busy ? "Sending..." : "Send message";
+    function validate(index) {
+        const phone = field('phone').value.trim();
+        field('message').setCustomValidity(field('message').value.trim().length < 10 ?
+            'Tell us a little more about the project (at least 10 characters).' : '');
+        field('name').setCustomValidity(field('name').value.trim().length < 2 ? 'Please enter your name.' : '');
+        field('email').setCustomValidity(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field('email').value.trim()) ?
+            '' : 'Please enter a valid email address.');
+        field('phone').setCustomValidity(phone && (!/^\+?[\d()\s-]+$/.test(phone) || phone.replace(/\D/g, '').length < 7) ?
+            'Enter a phone number including the area or country code.' : '');
+        const invalid = [...steps[index].elements].find(input => !input.validity.valid);
+        if (!invalid) return true;
+        if (current !== index) showStep(index);
+        invalid.reportValidity();
+        return false;
     }
 
-    function validate() {
-        const errors = {};
-        const name = form.elements.name.value.trim();
-        const email = form.elements.email.value.trim();
-        const phone = form.elements.phone.value.trim();
-        const message = form.elements.message.value.trim();
-
-        if (name.length < 2) errors.name = "Please enter your name.";
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "Please enter a valid email address.";
-        if (phone && !/^[0-9+()\-\s]{7,20}$/.test(phone)) errors.phone = "Please enter a valid phone number.";
-        if (message.length < 10) errors.message = "Please tell us a little more (at least 10 characters).";
-        return errors;
+    function advance() {
+        if (validate(current)) showStep(current + 1);
     }
+    next.addEventListener('click', advance);
+    back.addEventListener('click', () => showStep(current - 1));
+    form.querySelectorAll('[data-edit]').forEach(button => {
+        button.addEventListener('click', () => showStep(Number(button.dataset.edit)));
+    });
+    success.querySelector('button').addEventListener('click', () => showStep(0));
 
-    form.addEventListener("submit", async (event) => {
+    form.addEventListener('submit', async event => {
         event.preventDefault();
-        clearErrors();
+        if (send.disabled) return;
+        if (current < steps.length - 1) return advance();
+        if (!steps.every((_, index) => validate(index))) return;
+        if (field('website').value || field('botcheck').checked) return;
 
-        const errors = validate();
-        if (Object.keys(errors).length) {
-            setFieldErrors(errors);
-            return;
-        }
-
-        // Spam trap: a real visitor never fills this in. Pretend it worked.
-        if (form.elements.website.value || (form.elements.botcheck && form.elements.botcheck.checked)) {
-            form.reset();
-            showStatus("success", SUCCESS_HTML);
-            return;
-        }
-
-        // Setup check: the form service key hasn't been added yet
-        const key = form.elements.access_key ? form.elements.access_key.value : "";
-        if (!key || key.indexOf("YOUR_") === 0) {
-            console.warn("contact.html: set your Web3Forms access key in the hidden access_key field.");
-            showStatus("danger", FALLBACK_HTML);
-            return;
-        }
-
-        setBusy(true);
+        const data = new FormData(form);
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 20000);
+        status.hidden = true;
+        steps.forEach(step => step.disabled = true);
+        back.disabled = send.disabled = true;
+        send.textContent = 'Sending…';
         try {
             const response = await fetch(form.action, {
-                method: "POST",
-                body: new FormData(form),
-                headers: { Accept: "application/json" },
+                method: 'POST', body: data, headers: {Accept: 'application/json'}, signal: controller.signal
             });
-
-            let data = null;
-            try {
-                data = await response.json();
-            } catch (e) {
-                /* non-JSON response */
-            }
-
-            // Web3Forms replies { success: true }, Formspree replies { ok: true }
-            if (response.ok && data && (data.success === true || data.ok === true)) {
-                form.reset();
-                showStatus("success", SUCCESS_HTML);
-            } else {
-                showStatus("danger", FALLBACK_HTML);
-            }
-        } catch (err) {
-            showStatus("danger", FALLBACK_HTML);
+            if (!response.ok || (await response.json()).success !== true) throw new Error('Unconfirmed');
+            form.reset();
+            form.hidden = progress.hidden = true;
+            success.hidden = false;
+            success.querySelector('h2').focus();
+        } catch {
+            status.textContent = 'We couldn’t confirm delivery. Your details are still here. Try again or contact us by email or WhatsApp.';
+            status.hidden = false;
+            status.focus();
         } finally {
-            setBusy(false);
+            clearTimeout(timeout);
+            steps.forEach(step => step.disabled = false);
+            back.disabled = send.disabled = false;
+            send.textContent = 'Send enquiry →';
         }
     });
-});
+
+    // Without JavaScript the complete form uses native validation and submission.
+    form.noValidate = true;
+    form.querySelector('.brief').hidden = false;
+    const product = new URLSearchParams(location.search).get('product');
+    if (product === 'velora' || product === 'sentinel') {
+        const name = product === 'velora' ? 'Velora' : 'Sentinel';
+        field('service').value = 'Business system';
+        field('subject').value = name + ' enquiry from the Windedgesoft website';
+        document.querySelector('.enquiry-intro h1 span').textContent = name + '.';
+        document.querySelector('.enquiry-intro p').firstChild.textContent = 'Tell us what your team needs, or ';
+        field('message').placeholder = 'We’d like to use ' + name + ' to…';
+        showStep(1, false);
+    } else {
+        showStep(0, false);
+    }
+
+    if (navigator.clipboard?.writeText) {
+        const notice = document.querySelector('#copy-status');
+        let clear;
+        document.querySelectorAll('.direct-link button').forEach(button => {
+            button.hidden = false;
+            button.addEventListener('click', async () => {
+                const link = button.previousElementSibling;
+                try {
+                    await navigator.clipboard.writeText(link.href.split(':')[1]);
+                    notice.textContent = link.protocol === 'tel:' ? 'Phone number copied.' : 'Email address copied.';
+                } catch {
+                    notice.textContent = 'Select the contact details to copy them manually.';
+                }
+                clearTimeout(clear);
+                clear = setTimeout(() => notice.textContent = '', 3500);
+            });
+        });
+    }
+})();

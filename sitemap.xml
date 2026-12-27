@@ -2,20 +2,35 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://its-erk.github.io/windedgesoft/</loc>
-    <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://its-erk.github.io/windedgesoft/about.html</loc>
-    <lastmod>2026-11-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://its-erk.github.io/windedgesoft/contact.html</loc>
-    <lastmod>2026-11-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://its-erk.github.io/windedgesoft/velora.html</loc>
+  </url>
+  <url>
+    <loc>https://its-erk.github.io/windedgesoft/sentinel.html</loc>
+  </url>
+  <url>
+    <loc>https://its-erk.github.io/windedgesoft/case-velora.html</loc>
+  </url>
+  <url>
+    <loc>https://its-erk.github.io/windedgesoft/case-sentinel.html</loc>
+  </url>
+  <url>
+    <loc>https://its-erk.github.io/windedgesoft/case-sportivoio.html</loc>
+  </url>
+  <url>
+    <loc>https://its-erk.github.io/windedgesoft/case-avizitrack.html</loc>
   </url>
 </urlset>

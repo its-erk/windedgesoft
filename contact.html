@@ -4,10 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact Windedgesoft | Request a Quote for Your Web or Software Project</title>
+  <meta name="theme-color" content="#070b10">
+  <script>
+    try {
+      if (localStorage.getItem('windedgesoft-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('meta[name="theme-color"]').content = '#f8fbfc';
+      }
+    } catch {}
+  </script>
   <meta name="description" content="Tell us about your project. Contact Windedgesoft by form, email, phone or WhatsApp about your website, app or business system.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://its-erk.github.io/windedgesoft/contact.html">
-  <meta name="theme-color" content="#061018">
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
@@ -15,13 +23,13 @@
   <meta property="og:title" content="Contact Windedgesoft | Request a Quote for Your Web or Software Project">
   <meta property="og:description" content="Tell us about your project. Contact Windedgesoft by form, email, phone or WhatsApp about your website, app or business system.">
   <meta property="og:url" content="https://its-erk.github.io/windedgesoft/contact.html">
-  <meta property="og:image" content="https://its-erk.github.io/windedgesoft/assets/img/logo.png">
-  <meta property="og:image:alt" content="Windedgesoft logo">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://its-erk.github.io/windedgesoft/assets/img/share-studio.jpg">
+  <meta property="og:image:alt" content="Windedgesoft software studio in Kenya">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@windedgesoft">
   <meta name="twitter:title" content="Contact Windedgesoft | Request a Quote for Your Web or Software Project">
   <meta name="twitter:description" content="Tell us about your project. Contact Windedgesoft by form, email, phone or WhatsApp about your website, app or business system.">
-  <meta name="twitter:image" content="https://its-erk.github.io/windedgesoft/assets/img/logo.png">
+  <meta name="twitter:image" content="https://its-erk.github.io/windedgesoft/assets/img/share-studio.jpg">
 
   <!-- Favicons -->
   <link rel="icon" href="assets/img/favicon_io/favicon.ico" type="image/x-icon">
@@ -48,29 +56,35 @@
   </script>
 
   <!-- Bootstrap -->
-  <link href="assets/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/layout.min.css" rel="stylesheet">
   <!-- FontAwesome -->
-  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/icons.css">
   <!-- Custom Theme -->
   <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/studio.css">
+  <link rel="stylesheet" href="assets/css/enquiry.css">
+  <link rel="stylesheet" href="assets/css/identity.css">
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <!-- Navbar -->
 <nav class="navbar navbar-expand-lg navbar-dark shadow-sm fixed-top" id="mainNav">
   <div class="container-fluid">
 
-    <a class="navbar-brand d-flex align-items-center" href="./">
-      <img src="assets/img/logo_icon.png" width="40" height="40" alt="" class="me-2">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="assets/img/brand-icon.webp" width="40" height="40" alt="" class="me-2">
       <span class="fw-semibold">Windedgesoft</span>
     </a>
 
+    <button type="button" class="theme-switch" aria-label="Switch to light mode" hidden>
+      <i class="fas fa-sun" aria-hidden="true"></i>
+    </button>
     <button class="navbar-toggler" type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarSupportedContent"
+
+
             aria-controls="navbarSupportedContent"
             aria-expanded="false"
             aria-label="Toggle navigation">
@@ -81,15 +95,25 @@
       <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
 
         <li class="nav-item">
-          <a class="nav-link" href="./" data-nav="home">Home</a>
+          <a class="nav-link" href="index.html" data-nav="home">Home</a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link" href="./#services" data-nav="services">Services</a>
+          <a class="nav-link" href="index.html#services" data-nav="services">Services</a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link" href="./#projects" data-nav="projects">Projects</a>
+          <a class="nav-link" href="index.html#projects" data-nav="projects">Projects</a>
+        </li>
+
+        <li class="nav-item">
+          <details class="product-menu">
+            <summary class="nav-link" data-nav="products">Products <i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+            <div>
+              <a href="velora.html">Velora<small>Billing and invoicing</small></a>
+              <a href="sentinel.html">Sentinel<small>Service monitoring</small></a>
+            </div>
+          </details>
         </li>
 
         <li class="nav-item">
@@ -105,139 +129,175 @@
   </div>
 </nav>
 
-<!-- Hero -->
-<section class="hero-short contact-hero text-center text-light">
-  <div class="container">
-    <span class="section-kicker mb-2">Contact Us</span>
-    <h1 class="display-5 fw-bold mt-3">
-      Let’s talk about <span>your project.</span>
-    </h1>
-    <p class="lead text-muted mb-5">
-      Tell us what you want to build and who will use it. We’ll help you plan the next step.
-    </p>
-  </div>
-</section>
-
-<!-- Contact -->
-<section class="" id="contact-form-section">
-  <div class="container">
-    <div class="row g-4 align-items-start">
-
-      <!-- Form -->
-      <div class="col-lg-7">
-        <div class="card shadow-sm">
-          <div class="card-body text-start">
-            <h2 class="fw-bold mb-3">Send us a message</h2>
-
-            <div id="formStatus" role="status" aria-live="polite">
-              <noscript>
-                <div class="alert alert-info">JavaScript is off, but the form will still work. You will see a confirmation page after sending.</div>
-              </noscript>
-            </div>
-
-            <form id="contactForm" action="https://api.web3forms.com/submit" method="post" novalidate>
-
-              <div class="form-floating mb-3">
-                <input type="text" class="form-control" id="cf-name" name="name" placeholder="Your name" maxlength="100" autocomplete="name" required>
-                <label for="cf-name">Your name *</label>
-                <div class="invalid-feedback" data-error-for="name"></div>
+<main id="main-content" tabindex="-1">
+  <section id="contact-form-section" aria-labelledby="enquiry-title">
+    <div class="studio-wrap">
+      <header class="enquiry-intro">
+        <span class="section-kicker">Get in touch</span>
+        <h1 id="enquiry-title">Let’s talk about <span>your project.</span></h1>
+        <p>Share your idea in three steps, or <a href="#direct-contact">contact us directly</a>.</p>
+      </header>
+      <div class="enquiry-layout">
+        <div class="enquiry-panel">
+          <ol class="enquiry-progress" hidden aria-label="Enquiry progress">
+            <li><span>1</span>Service</li>
+            <li><span>2</span>Details</li>
+            <li><span>3</span>Review</li>
+          </ol>
+          <form id="contactForm" action="https://api.web3forms.com/submit" method="post">
+            <fieldset>
+              <legend tabindex="-1">What do you need?</legend>
+              <div class="service-options">
+                <label>
+                  <input type="radio" name="service" value="Website" required>
+                  <span><i class="fas fa-globe" aria-hidden="true"></i>Website</span>
+                </label>
+                <label>
+                  <input type="radio" name="service" value="Web application" required>
+                  <span><i class="fas fa-window-restore" aria-hidden="true"></i>Web application</span>
+                </label>
+                <label>
+                  <input type="radio" name="service" value="Business system" required>
+                  <span><i class="fas fa-layer-group" aria-hidden="true"></i>Business system</span>
+                </label>
+                <label>
+                  <input type="radio" name="service" value="Mobile app" required>
+                  <span><i class="fas fa-mobile-screen-button" aria-hidden="true"></i>Mobile app</span>
+                </label>
+                <label>
+                  <input type="radio" name="service" value="API integration" required>
+                  <span><i class="fas fa-plug" aria-hidden="true"></i>API integration</span>
+                </label>
+                <label>
+                  <input type="radio" name="service" value="Something else" required>
+                  <span><i class="fas fa-comments" aria-hidden="true"></i>Something else</span>
+                </label>
               </div>
-
-              <div class="row g-3 mb-3">
-                <div class="col-md-6">
-                  <div class="form-floating">
-                    <input type="email" class="form-control" id="cf-email" name="email" placeholder="name@example.com" maxlength="150" autocomplete="email" required>
-                    <label for="cf-email">Email address *</label>
-                    <div class="invalid-feedback" data-error-for="email"></div>
-                  </div>
+            </fieldset>
+            <fieldset>
+              <legend tabindex="-1">Tell us about your project</legend>
+              <label for="cf-message">What should it do, and who will use it?</label>
+              <textarea class="form-control" id="cf-message" name="message" placeholder="We need a way for our members to check their balances from a phone." minlength="10" maxlength="5000" required rows="4"></textarea>
+              <div class="field-pair">
+                <div>
+                  <label for="cf-budget">Budget in KES <small>(optional)</small></label>
+                  <input class="form-control" type="number" id="cf-budget" name="budget_KES" placeholder="e.g. 150000" min="1" step="1" inputmode="numeric">
                 </div>
-                <div class="col-md-6">
-                  <div class="form-floating">
-                    <input type="tel" class="form-control" id="cf-phone" name="phone" placeholder="+254..." maxlength="20" autocomplete="tel">
-                    <label for="cf-phone">Phone / WhatsApp (optional)</label>
-                    <div class="invalid-feedback" data-error-for="phone"></div>
-                  </div>
+                <div>
+                  <label for="cf-timeline">Timeline <small>(optional)</small></label>
+                  <select class="form-select" name="timeline" id="cf-timeline">
+                    <option>Flexible</option>
+                    <option>Within a month</option>
+                    <option>1–3 months</option>
+                    <option>3–6 months</option>
+                    <option>More than 6 months</option>
+                  </select>
                 </div>
               </div>
-
-              <div class="form-floating mb-3">
-                <select class="form-select" id="cf-service" name="service">
-                  <option class="bg-soft" value="Not sure yet" selected>Not sure yet</option>
-                  <option value="Website">Website</option>
-                  <option value="Web application">Web application</option>
-                  <option value="Business system / ERP">Business system / ERP</option>
-                  <option value="Mobile solution">Mobile solution</option>
-                  <option value="Backend / API">Backend / API</option>
-                  <option value="Other">Other</option>
-                </select>
-                <label for="cf-service">What do you need?</label>
-                <div class="invalid-feedback" data-error-for="service"></div>
+              <p class="field-hint">A rough estimate is fine. If you’re unsure, we can plan the budget together.</p>
+            </fieldset>
+            <fieldset>
+              <legend tabindex="-1">Where can we reach you?</legend>
+              <label for="cf-name">Your name</label>
+              <input type="text" class="form-control" id="cf-name" name="name" minlength="2" maxlength="100" autocomplete="name" required>
+              <div class="field-pair">
+                <div>
+                  <label for="cf-email">Email address</label>
+                  <input type="email" class="form-control" id="cf-email" name="email" maxlength="150" autocomplete="email" required>
+                </div>
+                <div>
+                  <label for="cf-phone">Phone <small>(optional)</small></label>
+                  <input type="tel" class="form-control" id="cf-phone" name="phone" maxlength="20" autocomplete="tel" placeholder="+254">
+                </div>
               </div>
-
-              <div class="form-floating mb-3">
-                <textarea class="form-control" id="cf-message" name="message" placeholder="Your message" style="height: 160px" maxlength="5000" required></textarea>
-                <label for="cf-message">Tell us about your project *</label>
-                <div class="invalid-feedback" data-error-for="message"></div>
+              <div class="brief" hidden>
+                <div><strong>Your project</strong><button type="button" data-edit="0">Change service</button></div>
+                <p id="brief-summary"></p>
+                <p id="brief-description"></p>
+                <button type="button" data-edit="1">Edit details</button>
               </div>
-
+              <p class="field-hint">We use your details to reply to this enquiry. Please leave out passwords and private records.</p>
+            </fieldset>
               <!-- Spam traps: leave empty. Real visitors never see these. -->
               <div style="position:absolute;left:-9999px;" aria-hidden="true">
                 <label for="cf-website">Leave this field empty</label>
                 <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off">
               </div>
-              <!-- Form service settings (Web3Forms). Replace the access key with yours. -->
+              <!-- Form service settings (Web3Forms). -->
               <input type="hidden" name="access_key" value="12a4c3ba-0612-484e-82a1-d25126ae7470">
               <input type="hidden" name="subject" value="New enquiry from the Windedgesoft website">
               <input type="hidden" name="from_name" value="Windedgesoft Website">
               <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-
-              <button type="submit" class="btn btn-primary btn-lg rounded-pill px-4" id="cf-submit">
-                <span class="spinner-border spinner-border-sm me-2 d-none" id="cf-spinner" aria-hidden="true"></span>
-                <i class="fas fa-paper-plane me-2" id="cf-icon"></i><span id="cf-label">Send message</span>
-              </button>
-              <p class="small text-muted mt-3 mb-0"><i class="fas fa-info-circle"></i> We only use your details to reply to this enquiry.</p>
-            </form>
+            <p id="formStatus" role="alert" tabindex="-1" hidden></p>
+            <div class="enquiry-actions">
+              <button id="cf-back" type="button" class="btn btn-outline-light" hidden>← Back</button>
+              <button id="cf-next" type="button" class="btn btn-primary" hidden>Continue →</button>
+              <button id="cf-submit" type="submit" class="btn btn-primary">Send enquiry →</button>
+            </div>
+          </form>
+          <div id="enquiry-success" hidden>
+            <i class="fas fa-circle-check" aria-hidden="true"></i>
+            <h2 tabindex="-1">Thanks for getting in touch.</h2>
+            <p>Your enquiry was sent. We’ll reply to the email address you provided.</p>
+            <button type="button" class="btn btn-outline-light">Start another enquiry</button>
           </div>
         </div>
+        <aside id="direct-contact" class="contact-aside" aria-label="Other ways to get in touch">
+          <div class="enquiry-panel">
+            <h2>Contact us directly</h2>
+            <div class="direct-link">
+              <a href="mailto:windedgesoft@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i>windedgesoft@gmail.com</a>
+              <button type="button" aria-label="Copy email address" title="Copy email address" hidden><i class="far fa-copy" aria-hidden="true"></i></button>
+            </div>
+            <div class="direct-link">
+              <a href="tel:+254797656305"><i class="fas fa-phone" aria-hidden="true"></i>+254 797 656 305</a>
+              <button type="button" aria-label="Copy phone number" title="Copy phone number" hidden><i class="far fa-copy" aria-hidden="true"></i></button>
+            </div>
+            <div class="direct-link">
+              <a href="https://wa.me/254797656305" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i>Chat on WhatsApp ↗</a>
+            </div>
+            <div id="copy-status" role="status"></div>
+          </div>
+          <div class="next-steps">
+            <h2>What happens next?</h2>
+            <p>We’ll review your idea and follow up with any questions. Together we’ll agree on scope, timing and budget before we send a proposal.</p>
+            <a href="#faq">Read the FAQs ↓</a>
+          </div>
+        </aside>
       </div>
-
-      <!-- Direct contact -->
-      <div class="col-lg-5">
-        <div class="card shadow-sm mb-4">
-          <div class="card-body text-start">
-            <h2 class="fw-bold mb-3">Prefer to reach us directly?</h2>
-            <ul class="list-unstyled mb-0">
-              <li class="mb-3">
-                <i class="fas fa-envelope text-primary me-2"></i>
-                <a href="mailto:windedgesoft@gmail.com" class="text-decoration-none">windedgesoft@gmail.com</a>
-              </li>
-              <li class="mb-3">
-                <i class="fas fa-phone text-primary me-2"></i>
-                <a href="tel:+254797656305" class="text-decoration-none">+254 797 656 305</a>
-              </li>
-              <li>
-                <i class="fab fa-whatsapp text-primary me-2"></i>
-                <a href="https://wa.me/254797656305" target="_blank" rel="noopener" class="text-decoration-none">Chat on WhatsApp</a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="card shadow-sm">
-          <div class="card-body text-start">
-            <h2 class="fw-bold mb-3">What happens next?</h2>
-            <ol class="mb-0 ps-3 text-muted">
-              <li class="mb-2">We read your message and may ask a few questions.</li>
-              <li class="mb-2">We talk through scope, timeline and budget with you.</li>
-              <li>You get a clear proposal before any work starts.</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-
     </div>
-  </div>
-</section>
+  </section>
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="studio-wrap">
+      <header>
+        <span class="section-kicker">FAQs</span>
+        <h2 id="faq-title">Before we start</h2>
+      </header>
+      <div>
+        <details>
+          <summary>Do I need a detailed brief?</summary>
+          <p>No. Tell us who will use the software and describe one task you want to make easier. A short example of how you handle it today is a good starting point.</p>
+        </details>
+        <details>
+          <summary>How much will my project cost?</summary>
+          <p>Cost depends on the features, integrations and design work involved. If you have a budget in Kenyan shillings, share it in the enquiry. We can help you decide which features to build first and quote for that scope.</p>
+        </details>
+        <details>
+          <summary>How long will it take to launch?</summary>
+          <p>A simple website usually takes less time than an app with payments, permissions and reporting. Tell us about any deadline and we’ll outline milestones and a launch estimate in your proposal.</p>
+        </details>
+        <details>
+          <summary>Can you improve an existing system?</summary>
+          <p>Yes. Tell us what you use now, what’s working and where you’re running into problems. We’ll look at what we can keep, what needs changing and how to connect any new tools.</p>
+        </details>
+        <details>
+          <summary>Do you provide support after launch?</summary>
+          <p>Yes. We can walk your team through the software, monitor it and help with fixes or updates. We’ll agree on the support you need and what it covers before launch.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
 
 <!-- Footer -->
 <footer class="footer bg-black text-white pt-5 pb-4">
@@ -245,8 +305,8 @@
     <div class="row">
 
       <div class="col-md-4 mb-4 mb-md-0">
-        <a class="navbar-brand d-flex align-items-center mb-3" href="./">
-      <img src="assets/img/logo_icon.png" width="40" height="40" alt="" class="me-2">
+        <a class="navbar-brand d-flex align-items-center mb-3" href="index.html">
+      <img src="assets/img/brand-icon.webp" width="40" height="40" alt="" class="me-2">
       <span class="fw-semibold">Windedgesoft</span>
     </a>
         <p class="text-white-50 small">
@@ -255,24 +315,26 @@
       </div>
 
       <div class="col-md-4 mb-4 mb-md-0">
-        <h6 class="fw-semibold text-uppercase mb-3">Quick links</h6>
+        <h2 class="h6 fw-semibold text-uppercase mb-3">Quick links</h2>
         <ul class="list-unstyled text-white-50 small">
           <li><a href="about.html" class="text-white-50 text-decoration-none">About</a></li>
-          <li><a href="./#projects" class="text-white-50 text-decoration-none">Projects</a></li>
-          <li><a href="./#testimonials" class="text-white-50 text-decoration-none">Testimonials</a></li>
+          <li><a href="index.html#projects" class="text-white-50 text-decoration-none">Projects</a></li>
+          <li><a href="velora.html" class="text-white-50 text-decoration-none">Velora</a></li>
+          <li><a href="sentinel.html" class="text-white-50 text-decoration-none">Sentinel</a></li>
+          <li><a href="index.html#testimonials" class="text-white-50 text-decoration-none">Testimonials</a></li>
           <li><a href="contact.html" class="text-white-50 text-decoration-none">Contact</a></li>
         </ul>
       </div>
 
       <div class="col-md-4">
-        <h6 class="fw-semibold text-uppercase mb-3">Connect</h6>
+        <h2 class="h6 fw-semibold text-uppercase mb-3">Connect</h2>
         <ul class="list-unstyled text-white-50 small">
-          <li><i class="fas fa-envelope me-2"></i> <a href="mailto:windedgesoft@gmail.com" class="text-white-50 text-decoration-none">windedgesoft@gmail.com</a></li>
-          <li><i class="fas fa-phone me-2"></i> <a href="tel:+254797656305" class="text-white-50 text-decoration-none">+254 797 656 305</a></li>
+          <li><i class="fas fa-envelope me-2" aria-hidden="true"></i> <a href="mailto:windedgesoft@gmail.com" class="text-white-50 text-decoration-none">windedgesoft@gmail.com</a></li>
+          <li><i class="fas fa-phone me-2" aria-hidden="true"></i> <a href="tel:+254797656305" class="text-white-50 text-decoration-none">+254 797 656 305</a></li>
         </ul>
         <div class="mt-3">
-          <a href="https://github.com/its-erk" target="_blank" rel="noopener" class="text-white-50 me-3" aria-label="GitHub"><i class="fab fa-github fa-lg"></i></a>
-          <a href="https://twitter.com/windedgesoft" target="_blank" rel="noopener" class="text-white-50" aria-label="X (Twitter)"><i class="fab fa-x-twitter fa-lg"></i></a>
+          <a href="https://github.com/its-erk" target="_blank" rel="noopener" class="text-white-50 me-3" aria-label="GitHub"><i class="fab fa-github fa-lg" aria-hidden="true"></i></a>
+          <a href="https://twitter.com/windedgesoft" target="_blank" rel="noopener" class="text-white-50" aria-label="X (Twitter)"><i class="fab fa-x-twitter fa-lg" aria-hidden="true"></i></a>
         </div>
       </div>
 
@@ -287,7 +349,7 @@
 </footer>
 
 <!-- REQUIRED SCRIPTS -->
-<script src="assets/bootstrap/js/bootstrap.min.js"></script>
+
 <script src="assets/js/windedgesoft.js"></script>
 <script src="assets/js/contact.js"></script>
 </body>
