@@ -186,3 +186,66 @@ section .lead {
   .work-links a {font-size:13px}
   .work-links .btn {padding:12px 14px}
 }
+
+/* Project milestones and client feedback */
+.steps,.client-quotes {
+  display:grid;
+  gap:24px;
+  margin:clamp(32px,4vw,60px) 0 0;
+  padding:0;
+}
+.steps {grid-template-columns:repeat(4,1fr);list-style:none}
+.steps li {position:relative}
+.steps li:not(:last-child)::after {
+  content:"";
+  position:absolute;
+  inset:24px -24px auto 48px;
+  height:1px;
+  background:linear-gradient(90deg,var(--border-teal),#59efd11c,var(--border-teal));
+}
+.steps span,.client-quotes figcaption span {
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  width:48px;
+  height:48px;
+  color:var(--teal);
+  background:#102b30;
+  border:1px solid var(--border-teal);
+  font-size:15px;
+  font-weight:600;
+}
+.steps h3 {font-size:clamp(18px,1.45vw,22px);font-weight:600;letter-spacing:-.035em;margin:24px 0 12px}
+.steps p {font-size:15px;line-height:1.75;color:var(--muted);margin:0}
+.client-quotes {grid-template-columns:repeat(2,1fr)}
+.client-quotes figure {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  margin:0;
+  padding:clamp(24px,2.6vw,40px);
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+}
+.client-quotes figure::before {content:"“";font:68px/.95 Georgia,serif;color:var(--teal);height:46px}
+.client-quotes blockquote {font-size:clamp(16px,1.3vw,20px);line-height:1.7;margin:0 0 28px}
+.client-quotes figcaption {display:flex;align-items:center;gap:14px;margin-top:auto;font-weight:600}
+.client-quotes figcaption span {flex:none}
+.client-quotes small {display:block;font-weight:400;color:var(--muted);margin-top:4px;font-size:13px}
+.client-quotes figure:nth-child(even) figcaption span {background:#1b3049;color:#a8d7ff;border-color:#355376}
+.review-note {position:absolute;right:24px;top:28px;font-size:12px;color:#ffda97}
+@media(min-width:961px){
+  .client-quotes:has(figure:last-child:nth-child(3)) {grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:960px){
+  .steps {grid-template-columns:1fr;gap:0}
+  .steps li {padding-left:68px}
+  .steps li:not(:last-child) {padding-bottom:32px}
+  .steps span {position:absolute;left:0;top:0}
+  .steps li:not(:last-child)::after {inset:48px auto 0 24px;height:auto;width:1px;background:var(--border-teal)}
+  .steps h3 {margin:0 0 6px}
+}
+@media(max-width:760px){
+  .client-quotes {grid-template-columns:1fr;gap:16px}
+}

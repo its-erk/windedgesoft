@@ -7,6 +7,16 @@ document.addEventListener("DOMContentLoaded", () => {
         yearElement.textContent = new Date().getFullYear();
     }
 
+    // Local review only. Keep the proposed testimonial off the published site.
+    if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) || location.protocol === "file:") {
+        document.querySelector(".client-quotes")?.insertAdjacentHTML("afterbegin", `
+        <figure>
+          <strong class="review-note">Draft for David’s review</strong>
+          <blockquote>On match days, I need to publish predictions quickly. Windedgesoft made it easy for me to post a pick and for our members to find it on their phones.</blockquote>
+          <figcaption><span aria-hidden="true">DG</span><div>David Gore<small>Owner, Sportivoio</small></div></figcaption>
+        </figure>`);
+    }
+
     // Navbar auto
 
     const navLinks = document.querySelectorAll("#mainNav [data-nav]");
