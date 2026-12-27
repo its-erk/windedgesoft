@@ -1,49 +1,11 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-    // Welcome trasnsition
+    /* Auto Copyright Year */
+    const yearElement = document.getElementById("year");
 
-    const welcomeElement = document.getElementById("welcome-language");
-
-    if (!welcomeElement) return;
-
-    const welcomeWords = [
-        "Karibu",          // Swahili
-        "Welcome",         // English
-        "Willkommen",      // German
-        "Bienvenue",      // French
-        "Bienvenido",     // Spanish
-        "أهلاً وسهلاً",    // Arabic
-        "Benvenuto",      // Italian
-        "ようこそ",         // Japanese
-        "欢迎",             // Chinese
-        "Bem-vindo",      // Portuguese
-        "Welkom",         // Dutch
-        "स्वागत है"        // Hindi
-    ];
-
-    let currentIndex = 0;
-
-    setInterval(() => {
-
-        welcomeElement.classList.add("welcome-fade-out");
-
-        setTimeout(() => {
-
-            currentIndex = (currentIndex + 1) % welcomeWords.length;
-
-            welcomeElement.textContent = welcomeWords[currentIndex];
-
-            welcomeElement.classList.remove("welcome-fade-out");
-            welcomeElement.classList.add("welcome-fade-in");
-
-            setTimeout(() => {
-                welcomeElement.classList.remove("welcome-fade-in");
-            }, 500);
-
-        }, 350);
-
-    }, 2500);
-
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
 
     // Navbar auto
 
@@ -90,6 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
+    if (currentPath.endsWith("/project.html")) setActiveLink("projects");
     if (!isHomePage) return;
 
     // Homepage section navigation.
@@ -199,12 +162,4 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    /* Auto Copyright Year */
-    const yearElement = document.getElementById("year");
-
-    if (yearElement) {
-        yearElement.textContent = new Date().getFullYear();
-    }
-
 });
-

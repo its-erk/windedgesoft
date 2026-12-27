@@ -51,12 +51,11 @@
   <link href="assets/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <!-- FontAwesome -->
   <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
-  <!-- AOS CSS -->
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
   <!-- Custom Theme -->
   <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/studio.css">
 </head>
 
 <body>
@@ -65,8 +64,7 @@
   <div class="container-fluid">
 
     <a class="navbar-brand d-flex align-items-center" href="./">
-      <img src="assets/img/logo_icon.png" alt="Windedgesoft logo"
-           width="25" height="25" class="me-2">
+      <img src="assets/img/logo_icon.png" width="40" height="40" alt="" class="me-2">
       <span class="fw-semibold">Windedgesoft</span>
     </a>
 
@@ -99,7 +97,7 @@
         </li>
 
         <li class="nav-item">
-          <a class="nav-link" href="contact.html" data-nav="contact">Contact</a>
+          <a class="nav-link" href="contact.html" data-nav="contact">Let’s talk <span aria-hidden="true">↗</span></a>
         </li>
 
       </ul>
@@ -110,12 +108,12 @@
 <!-- Hero -->
 <section class="hero-short contact-hero text-center text-light">
   <div class="container">
-    <span class="section-kicker mb-2" data-aos="fade-up">Contact Us</span>
-    <h1 class="display-5 fw-bold mt-3" data-aos="fade-up" data-aos-delay="100">
-      Let’s Talk About Your Project
+    <span class="section-kicker mb-2">Contact Us</span>
+    <h1 class="display-5 fw-bold mt-3">
+      Let’s talk about <span>your project.</span>
     </h1>
-    <p class="lead text-muted mb-5" data-aos="fade-up" data-aos-delay="200">
-      Tell us what you need, whether it’s a website, a business system or an integration, and we’ll get back to you.
+    <p class="lead text-muted mb-5">
+      Tell us what you want to build and who will use it. We’ll help you plan the next step.
     </p>
   </div>
 </section>
@@ -127,7 +125,7 @@
 
       <!-- Form -->
       <div class="col-lg-7">
-        <div class="card shadow-sm" data-aos="fade-up" data-aos-delay="300">
+        <div class="card shadow-sm">
           <div class="card-body text-start">
             <h2 class="fw-bold mb-3">Send us a message</h2>
 
@@ -195,7 +193,7 @@
 
               <button type="submit" class="btn btn-primary btn-lg rounded-pill px-4" id="cf-submit">
                 <span class="spinner-border spinner-border-sm me-2 d-none" id="cf-spinner" aria-hidden="true"></span>
-                <i class="fas fa-paper-plane me-2" id="cf-icon"></i><span id="cf-label">Send Message</span>
+                <i class="fas fa-paper-plane me-2" id="cf-icon"></i><span id="cf-label">Send message</span>
               </button>
               <p class="small text-muted mt-3 mb-0"><i class="fas fa-info-circle"></i> We only use your details to reply to this enquiry.</p>
             </form>
@@ -205,7 +203,7 @@
 
       <!-- Direct contact -->
       <div class="col-lg-5">
-        <div class="card shadow-sm mb-4" data-aos="fade-up" data-aos-delay="350">
+        <div class="card shadow-sm mb-4">
           <div class="card-body text-start">
             <h2 class="fw-bold mb-3">Prefer to reach us directly?</h2>
             <ul class="list-unstyled mb-0">
@@ -225,7 +223,7 @@
           </div>
         </div>
 
-        <div class="card shadow-sm" data-aos="fade-up" data-aos-delay="400">
+        <div class="card shadow-sm">
           <div class="card-body text-start">
             <h2 class="fw-bold mb-3">What happens next?</h2>
             <ol class="mb-0 ps-3 text-muted">
@@ -247,14 +245,17 @@
     <div class="row">
 
       <div class="col-md-4 mb-4 mb-md-0">
-        <h5 class="fw-bold text-uppercase mb-3">Windedgesoft</h5>
+        <a class="navbar-brand d-flex align-items-center mb-3" href="./">
+      <img src="assets/img/logo_icon.png" width="40" height="40" alt="" class="me-2">
+      <span class="fw-semibold">Windedgesoft</span>
+    </a>
         <p class="text-white-50 small">
-          Building smart digital solutions that simplify workflows, elevate experiences, and drive growth.
+          A software studio in Kenya building web apps, dashboards and APIs for businesses.
         </p>
       </div>
 
       <div class="col-md-4 mb-4 mb-md-0">
-        <h6 class="fw-semibold text-uppercase mb-3">Quick Links</h6>
+        <h6 class="fw-semibold text-uppercase mb-3">Quick links</h6>
         <ul class="list-unstyled text-white-50 small">
           <li><a href="about.html" class="text-white-50 text-decoration-none">About</a></li>
           <li><a href="./#projects" class="text-white-50 text-decoration-none">Projects</a></li>
@@ -289,13 +290,5 @@
 <script src="assets/bootstrap/js/bootstrap.min.js"></script>
 <script src="assets/js/windedgesoft.js"></script>
 <script src="assets/js/contact.js"></script>
-<script src="assets/vendor/aos/aos.js"></script>
-<script>
-  AOS.init({
-    duration: 700,
-    once: true,
-    disable: window.innerWidth < 768
-  });
-</script>
 </body>
 </html>

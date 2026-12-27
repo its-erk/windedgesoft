@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
         submitBtn.disabled = busy;
         spinner.classList.toggle("d-none", !busy);
         icon.classList.toggle("d-none", busy);
-        label.textContent = busy ? "Sending..." : "Send Message";
+        label.textContent = busy ? "Sending..." : "Send message";
     }
 
     function validate() {
