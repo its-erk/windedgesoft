@@ -1,0 +1,10 @@
+# Keep text files consistent across development machines.
+* text=auto eol=lf
+
+# Preserve images and fonts as binary files.
+*.ico   binary -eol
+*.jpg   binary -eol
+*.jpeg  binary -eol
+*.png   binary -eol
+*.webp  binary -eol
+*.woff2 binary -eol
