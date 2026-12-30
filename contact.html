@@ -62,10 +62,11 @@
   <!-- Custom Theme -->
   <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/studio.css">
-  <link rel="stylesheet" href="assets/css/enquiry.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261230.6">
+  <link rel="stylesheet" href="assets/css/studio.css?v=20261230.6">
+  <link rel="stylesheet" href="assets/css/enquiry.css?v=20261230.8">
   <link rel="stylesheet" href="assets/css/identity.css">
+  <link rel="stylesheet" href="assets/css/interactions.css?v=20261230.6">
 </head>
 
 <body>
@@ -183,6 +184,17 @@
                 <button type="button" id="use-example">Use example brief</button>
                 <span id="message-length"></span>
               </div>
+              <div class="feature-picks" role="group" aria-labelledby="feature-label">
+                <div id="feature-label">Features <small>(optional)</small></div>
+                <label><input type="checkbox" name="features" value="User accounts"> User accounts</label>
+                <label><input type="checkbox" name="features" value="M-Pesa payments"> M-Pesa payments</label>
+                <label><input type="checkbox" name="features" value="Reports"> Reports</label>
+                <label><input type="checkbox" name="features" value="Booking"> Booking</label>
+                <label><input type="checkbox" name="features" value="Stock tracking"> Stock tracking</label>
+                <label><input type="checkbox" name="features" value="Notifications"> Notifications</label>
+                <label><input type="checkbox" name="features" value="API connections"> API connections</label>
+                <label><input type="checkbox" name="features" value="Offline access"> Offline access</label>
+              </div>
               <div class="field-pair">
                 <div>
                   <label for="cf-budget">Budget in KES <small>(optional)</small></label>
@@ -218,6 +230,7 @@
               <div class="brief" hidden>
                 <div><strong>Your project</strong><button type="button" data-edit="0">Change service</button></div>
                 <p id="brief-summary"></p>
+                <p id="brief-features" hidden></p>
                 <p id="brief-description"></p>
                 <button type="button" data-edit="1">Edit details</button>
               </div>
@@ -233,7 +246,13 @@
               <input type="hidden" name="subject" value="New enquiry from the Windedgesoft website">
               <input type="hidden" name="from_name" value="Windedgesoft Website">
               <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-            <p id="formStatus" role="alert" tabindex="-1" hidden></p>
+            <div id="formStatus" role="alert" tabindex="-1" hidden>
+              <strong></strong>
+              <p>Your details are still on this page. You can also reach us by
+                <a href="mailto:windedgesoft@gmail.com">email</a> or
+                <a href="https://wa.me/254797656305" target="_blank" rel="noopener noreferrer">WhatsApp</a>.
+              </p>
+            </div>
             <div class="enquiry-actions">
               <button id="cf-back" type="button" class="btn btn-outline-light" hidden>← Back</button>
               <button id="cf-next" type="button" class="btn btn-primary" hidden>Continue →</button>
@@ -345,6 +364,7 @@
 <!-- REQUIRED SCRIPTS -->
 
 <script src="assets/js/windedgesoft.js"></script>
-<script src="assets/js/contact.js"></script>
+<script src="assets/js/contact.js?v=20261230.9"></script>
+<script type="module" src="assets/js/faq.js"></script>
 </body>
 </html>

@@ -1,0 +1,64 @@
+:root {
+  color-scheme:dark;
+  --bg:#070b10;
+  --ink:#f6f8fc;
+  --accent:#59efd1;
+  --muted:#acb8c4;
+  --glow:#103336;
+}
+[data-theme="light"] {
+  color-scheme:light;
+  --bg:#f8fbfc;
+  --ink:#102332;
+  --accent:#006e60;
+  --muted:#465e6c;
+  --glow:#d7f4f0;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  background:radial-gradient(ellipse at 50% 30%,var(--glow),transparent 65%),var(--bg);
+  font-family:Sora,system-ui,sans-serif;
+  color:var(--ink);
+}
+main {padding:40px 20px;width:min(100%,640px)}
+.code {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.035em;
+  font-size:clamp(84px,min(34vw,29vh),228px);
+  font-weight:750;
+  line-height:1;
+  color:var(--accent);
+}
+.face {
+  width:.66em;
+  height:.76em;
+  background:var(--accent);
+  border-radius:50% 50% 36% 36%;
+  transform:rotate(-9deg);
+  position:relative;
+}
+.face::before,.face::after {content:"";position:absolute;background:var(--bg)}
+.face::before {
+  width:.068em;height:.12em;left:.18em;top:.28em;
+  border-radius:50%;box-shadow:.23em 0 var(--bg);
+}
+.face::after {width:.13em;height:.08em;left:.265em;top:.48em;border-radius:50%}
+@media(prefers-reduced-motion:no-preference) {
+  .face::before {animation:blink 4s 1}
+  @keyframes blink {0%,35%,41%,100% {transform:scaleY(1)} 38% {transform:scaleY(.07)}}
+}
+h1 {margin:24px auto 12px;font-size:clamp(28px,4.2vw,44px);line-height:1.13;letter-spacing:-.045em;text-wrap:balance}
+p {max-width:45ch;margin:auto;line-height:1.7;color:var(--muted);text-wrap:pretty}
+.actions {display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:32px}
+a,button {font:600 15px Sora,system-ui,sans-serif;cursor:pointer;padding:14px 20px;border-radius:10px;text-decoration:none;border:1px solid var(--muted);color:var(--ink);background:transparent}
+a:first-child {background:var(--accent);border-color:var(--accent);color:var(--bg)}
+a:hover,button:hover {text-decoration:underline;text-underline-offset:4px}
+:focus-visible {outline:3px solid var(--accent);outline-offset:4px}

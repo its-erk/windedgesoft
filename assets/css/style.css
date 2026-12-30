@@ -38,7 +38,8 @@
     --radius-lg: 28px;
 
     /* Transitions */
-    --transition: 0.28s ease;
+    --feedback: 220ms;
+    --transition: var(--feedback) ease;
 
     /* Section Spacing */
     --section-padding: 110px;
@@ -849,5 +850,10 @@ section .lead {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    button, .btn, summary, .feature-picks label, .service-options span {
+        transition: background-color var(--feedback), color var(--feedback), border-color var(--feedback), box-shadow var(--feedback), transform var(--feedback);
     }
 }

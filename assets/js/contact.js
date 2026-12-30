@@ -57,8 +57,13 @@
         });
     });
 
+    function selectedFeatures() {
+        return [...form.querySelectorAll('[name="features"]:checked')].map(input => input.value).join(', ');
+    }
+
     function showStep(index, focus = true) {
         current = index;
+        send.textContent = 'Send enquiry →';
         updateExample();
         status.hidden = true;
         progress.hidden = false;
@@ -80,6 +85,10 @@
             const amount = Number.isFinite(budget) ? 'KES ' + budget.toLocaleString('en-KE') : 'Budget open';
             document.querySelector('#brief-summary').textContent =
                 [field('service').value, amount, field('timeline').value].join(' · ');
+            const features = selectedFeatures();
+            const summary = document.querySelector('#brief-features');
+            summary.hidden = !features;
+            summary.textContent = features ? 'Features — ' + features : '';
             document.querySelector('#brief-description').textContent = field('message').value.trim();
         }
         if (focus) steps[index].querySelector('legend').focus();
@@ -111,6 +120,35 @@
     });
     success.querySelector('button').addEventListener('click', () => showStep(0));
 
+    function deliveryIssue(code) {
+        switch (code) {
+            case 400:
+            case 422:
+                return 'The form service rejected the enquiry. Check your contact details and project brief before retrying.';
+            case 401:
+            case 403:
+                return 'The form service blocked this request. Please contact us directly.';
+            case 404:
+            case 405:
+                return 'The enquiry form is unavailable. Please contact us directly.';
+            case 408:
+            case 504:
+                return 'The request timed out. Delivery is uncertain. Retrying could send a duplicate.';
+            case 429:
+                return 'Too many attempts. Please wait a few minutes before trying again.';
+            case 500:
+            case 502:
+            case 503:
+                return 'The form service is temporarily unavailable. Please try again later.';
+            case 'offline':
+                return 'You’re offline. Reconnect before trying again.';
+            case 'rejected':
+                return 'The form service didn’t accept your enquiry. Review your details or contact us directly.';
+            default:
+                return 'We couldn’t confirm delivery. Check your connection. Retrying could send a duplicate.';
+        }
+    }
+
     form.addEventListener('submit', async event => {
         event.preventDefault();
         if (send.disabled) return;
@@ -119,30 +157,44 @@
         if (field('website').value || field('botcheck').checked) return;
 
         const data = new FormData(form);
+        if (data.has('features')) data.set('features', selectedFeatures());
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 20000);
         status.hidden = true;
         steps.forEach(step => step.disabled = true);
         back.disabled = send.disabled = true;
         send.textContent = 'Sending…';
+        let issue;
         try {
             const response = await fetch(form.action, {
                 method: 'POST', body: data, headers: {Accept: 'application/json'}, signal: controller.signal
             });
-            if (!response.ok || (await response.json()).success !== true) throw new Error('Unconfirmed');
+            if (!response.ok) {
+                issue = response.status;
+                return;
+            }
+            const result = await response.json();
+            if (result?.success !== true) {
+                issue = result?.success === false ? 'rejected' : 'unconfirmed';
+                return;
+            }
             form.reset();
             form.hidden = progress.hidden = true;
             success.hidden = false;
             success.querySelector('h2').focus();
         } catch {
-            status.textContent = 'We couldn’t confirm delivery. Your details are still here. Try again or contact us by email or WhatsApp.';
-            status.hidden = false;
-            status.focus();
+            issue = controller.signal.aborted ? 408 : navigator.onLine === false ? 'offline' : 'unconfirmed';
         } finally {
             clearTimeout(timeout);
             steps.forEach(step => step.disabled = false);
             back.disabled = send.disabled = false;
-            send.textContent = 'Send enquiry →';
+            send.textContent = issue ? 'Try again →' : 'Send enquiry →';
+            if (issue) {
+                status.querySelector('strong').textContent = deliveryIssue(issue);
+                status.hidden = false;
+                status.focus();
+                status.scrollIntoView({block: "center", behavior: "instant"});
+            }
         }
     });
 

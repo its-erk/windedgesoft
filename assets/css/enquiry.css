@@ -79,3 +79,25 @@
 .brief-tools button:hover {text-decoration:underline}
 #message-length {margin-left:auto;font-variant-numeric:tabular-nums}
 @media(max-width:1070px){.enquiry-intro {max-width:740px;margin-inline:auto}}
+
+.feature-picks {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px;font-size:14px}
+#feature-label {grid-column:1/-1}
+.feature-picks label {
+  display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;
+  padding:8px 12px;border:1px solid var(--border);border-radius:10px;
+}
+.feature-picks input {flex:none;accent-color:var(--teal);width:16px;height:16px}
+.feature-picks label:is(:hover,:has(:checked)) {background:#59efd110;border-color:var(--teal)}
+.feature-picks label:focus-within {outline:2px solid var(--teal);outline-offset:2px}
+@media(max-width:480px) {
+  .feature-picks label {font-size:13px;padding:7px;gap:6px;line-height:1.35;overflow-wrap:anywhere}
+}
+
+#formStatus {
+  margin:0 0 20px;padding:16px;border:1px solid currentColor;
+  background:#e8514110;border-radius:12px;line-height:1.6;font-size:15px;
+}
+#formStatus p {color:var(--text);margin:8px 0 0}
+#formStatus a {color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+#formStatus:focus-visible {outline:2px solid var(--teal);outline-offset:3px}
+.enquiry-actions {flex-wrap:wrap}

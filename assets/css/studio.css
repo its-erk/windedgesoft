@@ -152,7 +152,7 @@ section .lead {
   padding:1%;
   border:1px solid #9ca7b1;
   box-shadow:0 18px 30px #0006;
-  transition:transform .4s ease;
+  transition:transform var(--feedback) ease;
 }
 .laptop {width:74%;left:9%;top:13%;border-radius:2.8% 2.8% 1% 1% / 4% 4% 1% 1%;padding-bottom:2%}
 .laptop::after {
@@ -252,7 +252,7 @@ section .lead {
 @media(prefers-reduced-motion:no-preference){
   @view-transition {navigation:auto}
   ::view-transition-group(root){animation-duration:.2s}
-  .nav-marker {transition:transform .28s ease}
+  .nav-marker {transition:transform var(--feedback) ease}
   .device-stage,#knot {transform:var(--tilt,none);transition:transform .4s ease-out}
   #knot.in-view {animation:sway 14s ease-in-out infinite alternate}
   @keyframes sway {from{rotate:-3deg}to{rotate:4deg}}
@@ -330,20 +330,6 @@ html:has(#quick-view[open]) {overflow:hidden}
 #faq details[open] summary,#faq summary:hover {color:var(--teal)}
 #faq p {line-height:1.75;color:var(--muted);margin:0 30px 24px 0}
 @media(max-width:760px){#faq .studio-wrap {grid-template-columns:1fr;gap:24px}}
-/* Keep off-screen work samples out of the initial layout and paint. */
-.work-row {content-visibility:auto;contain-intrinsic-block-size:auto 540px}
-@media(max-width:960px){.work-row{contain-intrinsic-block-size:auto 690px}}
-@media(max-width:480px){.work-row{contain-intrinsic-block-size:auto 595px}}
-#how-we-work,#testimonials,#faq,#contact,.footer {
-  content-visibility:auto;
-  contain-intrinsic-block-size:auto 530px;
-}
-@media(max-width:760px){
-  #how-we-work {contain-intrinsic-block-size:auto 880px}
-  #testimonials {contain-intrinsic-block-size:auto 1130px}
-  .footer {contain-intrinsic-block-size:auto 660px}
-}
-
 .studio-footer {background:#070b10;padding:38px 0 24px;color:var(--muted);font-size:15px}
 .foot-grid {display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:40px;padding:12px 0 36px}
 .foot-grid p {max-width:35ch;line-height:1.7;margin:14px 0}
@@ -362,4 +348,52 @@ html:has(#quick-view[open]) {overflow:hidden}
 }
 @media(max-width:600px){
   .foot-grid {grid-template-columns:1fr;font-size:14px}
+}
+
+/* Keep the full timeline until the deck controls are ready. */
+.steps.deck {
+  grid-template-columns:1fr;
+  margin:clamp(56px,6vw,80px) auto 0;
+  max-width:540px;
+  isolation:isolate;
+  touch-action:pan-y pinch-zoom;
+  cursor:pointer;
+}
+.steps.deck li {
+  grid-area:1/1;
+  padding:clamp(22px,4vw,38px);
+  border:1px solid var(--border-teal);
+  border-radius:20px;
+  background:linear-gradient(130deg,#59efd110,transparent 65%),var(--bg);
+  box-shadow:0 10px 24px #0002;
+  transform:translateY(calc(-10px * var(--depth))) scaleX(calc(1 - .06 * var(--depth)));
+  z-index:calc(4 - var(--depth));
+}
+.steps.deck li::after {display:none}
+.steps.deck li[inert] {background:var(--bg-soft);border-color:var(--border)}
+.steps.deck li[inert] > * {visibility:hidden}
+.steps.deck li span {position:static;animation:none}
+.steps.deck h3 {font-size:clamp(21px,3vw,27px);margin:20px 0 10px}
+.step-controls:not([hidden]) {
+  display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,30px);
+  margin-top:24px;
+}
+.step-controls output {font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.step-controls button {
+  border:1px solid var(--border-teal);border-radius:24px;
+  background:transparent;color:var(--teal);font-size:20px;height:46px;width:46px;
+}
+.step-controls button:last-child {
+  width:auto;padding:0 18px;font-size:14px;font-weight:600;
+  background:var(--teal);color:var(--bg);
+}
+.step-controls button:hover,.step-controls button:focus-visible {outline:2px solid var(--teal);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference) {
+  .steps.deck li {transition:transform .34s ease}
+  .steps.deck li:not([inert]) {animation:deal-step .34s ease-out}
+  @keyframes deal-step {
+    from {transform:translateY(-10px) scaleX(.94)}
+    42% {transform:translateX(calc(var(--direction,1) * 6%)) rotate(calc(var(--direction,1) * 3deg))}
+    to {transform:none}
+  }
 }

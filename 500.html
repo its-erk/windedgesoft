@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>500 · Something went wrong | Windedgesoft</title>
+  <base href="/windedgesoft/">
+  <script>
+    if (location.protocol === 'file:') document.querySelector('base').href = new URL('.', location.href);
+    try {
+      if (localStorage.getItem('windedgesoft-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <link rel="icon" href="assets/img/favicon_io/favicon.ico">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/errors.css">
+</head>
+<body>
+  <main>
+    <div class="code" aria-hidden="true">5<span class="face"></span>0</div>
+    <h1 aria-label="500 · Something went wrong">Something went wrong</h1>
+    <p>We hit a problem while loading this page. Please try again in a moment.</p>
+    <div class="actions">
+      <a href="index.html">Back home</a>
+      <button type="button" onclick="location.reload()">Try again</button>
+    </div>
+  </main>
+</body>
+</html>

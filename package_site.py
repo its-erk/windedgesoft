@@ -19,6 +19,7 @@ Optional: `pip install Pillow` enables automatic image shrinking.
 """
 
 import argparse
+from urllib.parse import urlsplit
 import io
 import re
 import sys
@@ -186,6 +187,10 @@ def transform(rel: str, data: bytes, args):
 
     if suffix in {".css", ".js"}:
         data = SOURCEMAP_RE.sub(b"\n", data)  # the .map files aren't shipped
+
+    if args.domain and (rel == ".htaccess" or re.fullmatch(r"[45]\d{2}\.html", rel)):
+        base = urlsplit(args.domain).path.rstrip("/") + "/"
+        data = data.replace(b"/windedgesoft/", base.encode("utf-8"))
 
     if args.domain and suffix in {".html", ".xml", ".txt", ".php"}:
         text = data.decode("utf-8", errors="ignore")

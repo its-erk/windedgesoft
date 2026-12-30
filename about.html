@@ -71,10 +71,10 @@
   <!-- Fonts and Theme -->
   <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/studio.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261230.6">
+  <link rel="stylesheet" href="assets/css/studio.css?v=20261230.6">
   <link rel="stylesheet" href="assets/css/identity.css">
-  <link rel="stylesheet" href="assets/css/about.css">
+  <link rel="stylesheet" href="assets/css/about.css?v=20261230.6">
 </head>
 
 <body>
@@ -140,7 +140,11 @@
 </nav>
 <main id="main-content" tabindex="-1">
   <header class="studio-wrap studio-story" id="story">
-    <span class="location">Innovation + Precision = Art</span>
+    <div class="location"><span>Innovation</span> + <span>Precision</span> = <span>Art</span></div>
+    <div class="meaning" hidden role="status">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1"/></svg>
+      <span></span>
+    </div>
     <h1>Hi, we’re <em>Windedgesoft.</em></h1>
     <p>We’re a small team building web apps and business systems. Our favourite part of the job? Seeing someone fly through a task that used to take all morning.</p>
   </header>
@@ -185,7 +189,25 @@
       </div>
     </div>
   </section>
-  <script src="assets/js/about.js" defer></script>
+  <section id="technology" class="studio-wrap" aria-labelledby="tech-title" hidden>
+    <div>
+      <span class="section-kicker">Behind the technology</span>
+      <h2 id="tech-title">What powers our projects?</h2>
+      <p>Choose a technology to explore the projects that use it.</p>
+      <div class="constellation" role="group" aria-label="Technologies">
+        <svg viewBox="0 0 300 240" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M150 25 255 75 255 165 150 215 45 165 45 75Z M45 75 255 165 M45 165 255 75 M150 25V215"/>
+          <circle cx="150" cy="120" r="6"/>
+        </svg>
+        <button>PHP</button><button>MySQL</button><button>JavaScript</button>
+        <button>MariaDB</button><button>OpenSSL</button><button>M-Pesa</button>
+      </div>
+    </div>
+    <div class="tech-result" aria-live="polite">
+      <h3></h3><p></p><div></div>
+    </div>
+  </section>
+  <script src="assets/js/about.js?v=20261230.6" defer></script>
 </main>
 <footer class="footer studio-footer">
   <div class="studio-wrap">

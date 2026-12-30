@@ -12,7 +12,10 @@
     current = (index + rows.length) % rows.length;
     device = screen;
     const row = rows[current];
-    const source = row.querySelectorAll('.device-stage img')[device];
+    const mode = devices[device].dataset.device;
+    const source = row.querySelector(mode === 'mobile' ? '.phone img' : '.laptop img');
+    image.dataset.frame = mode;
+    modal.querySelector('.screen small').hidden = mode !== 'tablet';
     const link = row.querySelector('.work-links a');
     image.src = source.getAttribute('src');
     image.alt = source.alt;
@@ -31,7 +34,7 @@
     trigger.addEventListener('click',event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      device ??= window.innerWidth <= 640 ? 1 : 0;
+      device ??= window.innerWidth <= 640 ? 2 : 0;
       display(i,device);
       modal.showModal();
     });

@@ -136,3 +136,56 @@ document.addEventListener("DOMContentLoaded", () => {
         element.addEventListener('pointerleave',()=>element.style.removeProperty('--tilt'));
     }
 });
+
+function setupProcessDeck() {
+    const deck = document.querySelector('#how-we-work .steps');
+    const controls = document.querySelector('.step-controls');
+    if (!deck || !controls) return;
+
+    const cards = [...deck.children];
+    const [previous, next] = controls.querySelectorAll('button');
+    const status = controls.querySelector('output');
+    let current = 0;
+
+    function move(direction) {
+        current = (current + direction + cards.length) % cards.length;
+        deck.style.setProperty('--direction', direction || 1);
+        cards.forEach((card, index) => {
+            const depth = (index - current + cards.length) % cards.length;
+            card.style.setProperty('--depth', depth);
+            card.toggleAttribute('inert', depth !== 0);
+        });
+        status.textContent = (current + 1) + ' / ' + cards.length;
+        status.setAttribute('aria-label', 'Step ' + (current + 1) + ' of ' + cards.length +
+            '. ' + cards[current].querySelector('h3').textContent);
+    }
+
+    previous.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    controls.addEventListener('keydown', event => {
+        if (event.key === 'ArrowRight') move(1);
+        if (event.key === 'ArrowLeft') move(-1);
+    });
+
+    let start;
+    deck.addEventListener('pointerdown', event => {
+        if (event.isPrimary && event.button === 0) {
+            deck.setPointerCapture(event.pointerId);
+            start = event;
+        }
+    });
+    deck.addEventListener('pointercancel', () => { start = null; });
+    deck.addEventListener('pointerup', event => {
+        if (!start || start.pointerId !== event.pointerId) return;
+        const dx = event.clientX - start.clientX;
+        const dy = event.clientY - start.clientY;
+        start = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
+        else if (Math.hypot(dx, dy) < 10 && !window.getSelection()?.toString()) move(1);
+    });
+
+    move(0);
+    deck.classList.add('deck');
+    controls.hidden = false;
+}
+setupProcessDeck();

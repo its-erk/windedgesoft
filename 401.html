@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>401 · Sign-in required | Windedgesoft</title>
+  <base href="/windedgesoft/">
+  <script>
+    if (location.protocol === 'file:') document.querySelector('base').href = new URL('.', location.href);
+    try {
+      if (localStorage.getItem('windedgesoft-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <link rel="icon" href="assets/img/favicon_io/favicon.ico">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/errors.css">
+</head>
+<body>
+  <main>
+    <div class="code" aria-hidden="true">4<span class="face"></span>1</div>
+    <h1 aria-label="401 · Sign-in required">Sign-in required</h1>
+    <p>You need to sign in to view this page. If you need access, contact the team.</p>
+    <div class="actions">
+      <a href="index.html">Back home</a>
+      <a href="contact.html">Contact us</a>
+    </div>
+  </main>
+</body>
+</html>

@@ -64,10 +64,12 @@
 <!-- Custom Theme -->
 <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/studio.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261230.6">
+  <link rel="stylesheet" href="assets/css/studio.css?v=20261230.6">
   <link rel="stylesheet" href="assets/css/identity.css">
   <noscript><style>.zoom-label{display:none}</style></noscript>
+  <link rel="stylesheet" href="assets/css/services.css?v=20261230.2">
+  <link rel="stylesheet" href="assets/css/interactions.css?v=20261230.7">
 </head>
 
 <body>
@@ -154,11 +156,17 @@
         <h2 class="fw-bold mb-5 mt-2">What we build</h2>
         <div class="row g-4">
 
-            <div class="col-md-4">
+            <div class="col-lg-4">
                 <div class="card h-100 shadow-sm service-card">
 
                     <div class="card-body text-center">
                         <i class="fas fa-window-restore fa-2x text-primary mb-3" aria-hidden="true"></i>
+                        <div class="play sales" hidden role="group" aria-label="Sample daily sales">
+                          <small>Daily sales</small>
+                          <output aria-live="polite"></output>
+                          <div class="week"></div>
+                          <small>Select a day</small>
+                        </div>
 
                         <h3 class="h5 card-title">
                             Web applications
@@ -172,11 +180,24 @@
                 </div>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-lg-4">
                 <div class="card h-100 shadow-sm service-card">
 
                     <div class="card-body text-center">
                         <i class="fas fa-mobile-screen-button fa-2x text-primary mb-3" aria-hidden="true"></i>
+                        <div class="play field" hidden role="group" aria-label="Sample field visits">
+                          <div class="screens">
+                            <button type="button" aria-label="Previous visit">←</button>
+                            <div class="handset" aria-live="polite">
+                              <small>Field visits</small>
+                              <strong></strong>
+                              <span></span>
+                              <b></b>
+                            </div>
+                            <button type="button" aria-label="Next visit">→</button>
+                          </div>
+                          <small>Swipe or use the arrows</small>
+                        </div>
 
                         <h3 class="h5 card-title">
                             Mobile apps
@@ -190,11 +211,20 @@
                 </div>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-lg-4">
                 <div class="card h-100 shadow-sm service-card">
 
                     <div class="card-body text-center">
                         <i class="fas fa-server fa-2x text-primary mb-3" aria-hidden="true"></i>
+                        <div class="play sync" hidden role="group" aria-label="Sample order sync">
+                          <small role="status">3 orders ready</small>
+                          <div class="route" aria-hidden="true">
+                            <div><b>3</b>Shop</div><i></i>
+                            <div><b>{ }</b>API</div><i></i>
+                            <div><b>0</b>Store DB</div>
+                          </div>
+                          <button type="button">Sync orders →</button>
+                        </div>
 
                         <h3 class="h5 card-title">
                             Backend systems &amp; APIs
@@ -298,11 +328,12 @@
       <h2 id="quick-title" aria-live="polite"></h2>
       <div class="device-switch" role="group" aria-label="Screenshot size">
         <button data-device="desktop">Desktop</button>
+        <button data-device="tablet" title="Desktop screenshot in a tablet frame">Tablet</button>
         <button data-device="mobile">Mobile</button>
       </div>
       <button class="dismiss" aria-label="Close preview" autofocus>×</button>
     </header>
-    <div class="screen"><img alt=""></div>
+    <div class="screen"><img alt=""><small hidden>Desktop preview in a tablet frame</small></div>
     <footer>
       <div class="browse">
         <button class="previous" aria-label="Previous project">←</button>
@@ -343,6 +374,11 @@
         <p>We put the software live, walk your team through it and monitor how it runs. We stay available for fixes and updates.</p>
       </li>
     </ol>
+    <div class="step-controls" hidden>
+      <button type="button" aria-label="Previous step">←</button>
+      <output aria-atomic="true"></output>
+      <button type="button">Next step <span aria-hidden="true">→</span></button>
+    </div>
   </div>
 </section>
 
@@ -356,10 +392,12 @@
       <figure>
         <blockquote>On match days, I need to publish predictions quickly. Windedgesoft made it easy for me to post a pick and for our members to find it on their phones.</blockquote>
         <figcaption><span aria-hidden="true">DG</span><div>Dave G<small>Founder, Sportivoio</small></div></figcaption>
+        <a href="sportivoio-case-study.html">Explore Sportivoio →</a>
       </figure>
       <figure>
         <blockquote>They took our half-baked concept and turned it into a beautiful, working platform. Clients love it.</blockquote>
         <figcaption><span aria-hidden="true">MS</span><div>Masoud Sumazi<small>Manager, Avizi Investment</small></div></figcaption>
+        <a href="avizitrack-case-study.html">Explore AviziTrack →</a>
       </figure>
     </div>
   </div>
@@ -372,23 +410,23 @@
         <h2 id="faq-title">Before we start</h2>
       </header>
       <div>
-        <details>
+        <details name="home-faq">
           <summary>Do I need a detailed brief?</summary>
           <p>No. Tell us who will use the software and describe one task you want to make easier. A short example of how you handle it today is a good starting point.</p>
         </details>
-        <details>
+        <details name="home-faq">
           <summary>How much will my project cost?</summary>
           <p>Cost depends on the features, integrations and design work involved. If you have a budget in Kenyan shillings, share it in the enquiry. We can help you decide which features to build first and quote for that scope.</p>
         </details>
-        <details>
+        <details name="home-faq">
           <summary>How long will it take to launch?</summary>
           <p>A simple website usually takes less time than an app with payments, permissions and reporting. Tell us about any deadline and we’ll outline milestones and a launch estimate in your proposal.</p>
         </details>
-        <details>
+        <details name="home-faq">
           <summary>Can you improve an existing system?</summary>
           <p>Yes. Tell us what you use now, what’s working and where you’re running into problems. We’ll look at what we can keep, what needs changing and how to connect any new tools.</p>
         </details>
-        <details>
+        <details name="home-faq">
           <summary>Do you provide support after launch?</summary>
           <p>Yes. We can walk your team through the software, monitor it and help with fixes or updates. We’ll agree on the support you need and what it covers before launch.</p>
         </details>
@@ -427,6 +465,11 @@
         </a>
         <p>We build web applications, dashboards and APIs for businesses in Kenya.</p>
         <div class="studio-location">Nairobi, Kenya</div>
+        <button id="shell-open" hidden aria-label="Open studio terminal" aria-haspopup="dialog" title="Studio terminal">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 5l7 7-7 7M13 19h7"/>
+          </svg>
+        </button>
       </div>
       <nav aria-label="Quick links">
         <h2>Quick links</h2>
@@ -453,11 +496,18 @@
     </div>
   </div>
 </footer>
-<!-- /.footer -->
+<dialog id="shell" aria-label="Studio terminal">
+  <button type="button" aria-label="Close terminal">×</button>
+  <strong>windedgesoft@studio</strong>
+  <pre role="log">Type help for commands.</pre>
+  <form><label>$ <input aria-label="Command" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus></label><button>Run</button></form>
+</dialog>
 
 <!-- REQUIRED SCRIPTS -->
 <!-- Windedgesoft.js -->
-<script src="assets/js/showcase.js" defer></script>
-<script src="assets/js/windedgesoft.js" defer></script>
+<script src="assets/js/showcase.js?v=20261230.2" defer></script>
+<script src="assets/js/windedgesoft.js?v=20261230.2" defer></script>
+<script type="module" src="assets/js/services.js?v=20261230.2"></script>
+<script type="module" src="assets/js/interactions.js?v=20261230.6"></script>
 </body>
 </html>
