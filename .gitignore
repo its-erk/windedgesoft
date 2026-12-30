@@ -1,0 +1,6 @@
+# Local agent settings and tools
+.agents/
+.codex/
+
+# Local AWS configuration and credentials
+.aws/
